@@ -1,6 +1,6 @@
 h1. What is "pure Java" Nokogiri?
 
-Pure Java version of Nokogiri is a Java port for JRuby. Currently, FFI version of Nokogiri works on JRuby via FFI library, and it needs libxml2 installed. On the other hand, pure Java version doesn't use libxml2 and FFI library. Nokogiri's libxml2 dependent methods have been implemented by Apache Xerces, nekoHTML, and a couple of more pure Java APIs. This means we don't have limitation to use Nokogiri even on a pure Java environment. Yes, Nokogiri is available on Google App Engine. 
+Pure Java version of Nokogiri is a Java port for JRuby. Currently, FFI version of Nokogiri works on JRuby via FFI library, and it needs libxml2 installed. On the other hand, pure Java version doesn't use libxml2 and FFI library. Nokogiri's libxml2 dependent methods have been implemented by Apache Xerces, nekoHTML, and a couple of more pure Java APIs. This means we don't have limitation to use Nokogiri even on a pure Java environment. Yes, Nokogiri will be available on Google App Engine soon. Currently, pure Java version is on the way to the first release, and about 10 failures and errors in total are reported from rake test.
 
 h2. How to build
 
