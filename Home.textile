@@ -15,7 +15,7 @@ doc = Nokogiri::HTML.parse(<<-eohtml)
     <h1>This is an awesome document</h1>
     <p>
       I am a paragraph
-      <a>I am a link</a>
+        <a href="http://google.ca">I am a link</a>
     </p>
   </body>
 </html>
@@ -38,5 +38,10 @@ end
 doc.search('//p/a', 'p > a').each do |a_tag|
   puts a_tag.content
 end
+
+###
+# Find attributes and their values
+doc.search('a').first.attributes['href']
+
 </code>
 </pre>
