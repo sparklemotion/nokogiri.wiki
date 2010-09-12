@@ -15,7 +15,7 @@ h2. Quick start
 
 After you could build pure Java Nokogiri successfully, you may get stared by using Nokogiri's jars and Ruby libraries, or Nokogiri gem.
 
-If you prefer using lib/nokogiri/nokogiri.jar and lib/*.jar, you need to have the path to lib/nokogiri in your $LOAD_PATH. For example,
+If you prefer using Nokogiri's jars and Ruby libraries, you need to have the path to lib/nokogiri in your $LOAD_PATH. For example,
 <pre>jruby -I/Users/yoko/Projects/nokogiri/lib -S irb</pre><pre><notextile>$ jruby -S irb
 irb(main):001:0> $LOAD_PATH << "/Users/yoko/Projects/nokogiri/lib"</notextile></pre>
 or add <code>$LOAD_PATH << "/Users/yoko/Projects/nokogiri/lib"</code> in your Ruby file.
