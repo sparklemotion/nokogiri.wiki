@@ -22,18 +22,18 @@ Successfully installed nokogiri-1.4.0.20100415101221-java
 Installing ri documentation for nokogiri-1.4.0.20100415101221-java...(snip)</pre>
 
 Make sure your JRuby has pure Java Nokogiri.
-<pre><code>$ jruby -S gem list
- *** LOCAL GEMS ***
+<pre>$ jruby -S gem list
+<notextile>*** LOCAL GEMS ***
 hoe (2.6.0)
 jruby-openssl (0.6)
 json_pure (1.2.4)
 nokogiri (1.4.0.20100415101221)
 rake (0.8.7)
 rubyforge (2.0.4)
-sources (0.0.1)</code></pre>
+sources (0.0.1)</notextile></pre>
 
 Let's try this simple example.
-<pre>$ jruby -S irb
+<pre><notextile>$ jruby -S irb
 irb(main):001:0> require 'rubygems'
 => true
 irb(main):002:0> require 'nokogiri'
@@ -46,7 +46,7 @@ irb(main):005:0> node = doc.at_css("foo")
 => #&lt;Nokogiri::XML::Element:0x7de name="foo">
 irb(main):006:0> node.next_element
 => #&lt;Nokogiri::XML::Element:0x7e6 name="quux">
-irb(main):007:0> </pre>
+irb(main):007:0></notextile> </pre>
 
 h2. Pure Java Specific Rules
 
