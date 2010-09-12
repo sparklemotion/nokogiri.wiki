@@ -55,6 +55,8 @@ irb(main):006:0> node.next_element
 => #&lt;Nokogiri::XML::Element:0x7e6 name="quux">
 irb(main):007:0></notextile> </pre>
 
+Worked? If you have a question, go to "nokogiri-talk":http://groups.google.com/group/nokogiri-talk?hl=en.
+
 h2. Pure Java Specific Rules
 
 Porting to Java is not easy. Contributors have struggled over the different behaviors between libxml2 and Xerces. Almost all Nokogiri API are implemented as they are, but some were very hard to make. Thus, pure Java version has a few specific rules. Please be aware followings when you use pure Java version.
