@@ -23,13 +23,13 @@ eohtml
 
 ####
 # Search for nodes by css
-doc.find_by_css('p > a').each do |a_tag|
+doc.css('p > a').each do |a_tag|
   puts a_tag.content
 end
 
 ####
 # Search for nodes by xpath
-doc.find_by_xpath('//p/a').each do |a_tag|
+doc.xpath('//p/a').each do |a_tag|
   puts a_tag.content
 end
 
