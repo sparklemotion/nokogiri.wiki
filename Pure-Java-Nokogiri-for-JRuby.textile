@@ -63,3 +63,18 @@ h3. Public ID in DOCTYPE declaration
 
 Don't forget to write the second parameter.
 <pre>&lt;!DOCTYPE foo PUBLIC "bar" ""></pre>
+
+h3. Namespace in fragment
+
+Java API needs a correct namespace declaration even when parsing a fragment. Pure Java version adds the namespace declaration to the given fragment internally if needed. This might cause an error when exactly the same Namespace instance is required. For example, the code below:
+<notextile><pre>doc = Nokogiri::XML <<-EOX
+  &lt;root xmlns:foo="http://flavorjon.es/" xmlns:bar="http://google.com/">
+    &lt;foo:existing>&lt;/foo:existing>
+  &lt;/root>
+EOX
+ns = doc.root.namespace_definitions.detect { |x| x.prefix == "bar" }
+frag = doc.fragment "&lt;bar:newnode>&lt;/bar:newnode>"
+p ns, frag.children.first.namespace</pre></notextile>
+produces:
+<pre><code><#(Namespace:0xa40 { prefix = "bar", href = "http://google.com/" })>
+<#(Namespace:0xa46 { prefix = "bar", href = "http://google.com/" })></code></pre>
