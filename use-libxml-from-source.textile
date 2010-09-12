@@ -1,4 +1,4 @@
-h1. Installing libxml from source
+Here's how to install libxml from source.
 
 First, set up libxml2:
 
