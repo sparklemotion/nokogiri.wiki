@@ -28,3 +28,20 @@ end
 
 puts @builder.to_html</code>
 </pre>
+
+Is there an easy way to create html partials e.g. menu instead of a full HTML document? 
+The only workaround I've found is to use inner_html:
+
+<pre>
+<code>require 'rubygems'
+require 'nokogiri'
+
+@builder = Nokogiri::HTML::Builder.new do |doc|
+  doc.ul {
+    doc.li 'hello'
+  }
+end
+
+puts @builder.doc.inner_html 
+# <ul><li>hello</li></ul></code>
+</pre>
