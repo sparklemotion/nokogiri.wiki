@@ -41,7 +41,7 @@ end
 
 ###
 # Find attributes and their values
-doc.search('a').first.attributes['href']
+doc.search('a').first['href']
 
 </code>
 </pre>
