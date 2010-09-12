@@ -1,7 +1,7 @@
 Welcome to the nokogiri wiki!
 
 <pre>
-<code>
+<code lang='ruby'>
 require 'nokogiri'
 
 doc = Nokogiri::HTML.parse(<<-eohtml)
