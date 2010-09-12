@@ -22,5 +22,13 @@ eohtml
 doc.find_by_css('p > a').each do |a_tag|
   puts a_tag.content
 end
+
+doc.find_by_xpath('//p/a').each do |a_tag|
+  puts a_tag.content
+end
+
+doc.search('//p/a', 'p > a').each do |a_tag|
+  puts a_tag.content
+end
 </code>
 </pre>
