@@ -7,6 +7,8 @@ h2. How to build
 Since pure Java version of Nokogiri is not yet finished, there is no downloadable archive so far. You need to clone the source and build it. Charlie wrote a nice, easy-to follow blog entry, "
 Nokogiri Java Port: Help Us Finish It!":charlie, which will help you, definitely.
 
+You can build on JDK5, but you need JDK6 if you use W3C XML Schema. JRuby 1.5.0 is better than older versions.
+
 [charlie]http://blog.headius.com/2010/04/nokogiri-java-port-help-us-finish-it.html
 
 h2. Quick start
@@ -21,7 +23,7 @@ Installing ri documentation for nokogiri-1.4.0.20100415101221-java...(snip)</pre
 
 Make sure your JRuby has pure Java Nokogiri.
 <pre><code>$ jruby -S gem list
-*** LOCAL GEMS ***
+ *** LOCAL GEMS ***
 hoe (2.6.0)
 jruby-openssl (0.6)
 json_pure (1.2.4)
@@ -30,7 +32,7 @@ rake (0.8.7)
 rubyforge (2.0.4)
 sources (0.0.1)</code></pre>
 
-Let's try a simple example.
+Let's try this simple example.
 <pre>$ jruby -S irb
 irb(main):001:0> require 'rubygems'
 => true
