@@ -1,6 +1,6 @@
 h1. Nokogiri
 
-Nokogiri is a simple HTML / XML parser with much of it's interface borrowed from Hpricot.  It uses "libxml2":libxml to parse and search, so it is very fast.
+Nokogiri is a simple HTML / XML parser with much of its interface borrowed from Hpricot.  It uses "libxml2":libxml to parse and search, so it is very fast.
 
 [libxml]http://xmlsoft.org
 
