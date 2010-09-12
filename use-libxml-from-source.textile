@@ -23,3 +23,7 @@ cd ..
 
 # now install nokogiri and specify where to get libxml2 from
 sudo gem install nokogiri -- --with-xml2-include=/usr/local/include/libxml2 --with-xml2-lib=/usr/local/lib  --with-xslt-dir=/usr/local
+
+# if that doesn't work then try this instead
+# (courtesy of Chris Roos: http://chrisroos.co.uk/blog/2010-03-26-libxml2-problems-when-installing-nokogiri)
+ARCHFLAGS="-arch i386" sudo gem install nokogiri -- --with-xml2-include=/usr/local/include/libxml2 --with-xml2-lib=/usr/local/lib  --with-xslt-dir=/usr/local
