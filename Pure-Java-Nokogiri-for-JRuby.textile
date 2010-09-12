@@ -13,7 +13,14 @@ You can build on JDK5, but you need JDK6 if you use W3C XML Schema. JRuby 1.5.0 
 
 h2. Quick start
 
-To use pure Java Nokogiri, lib/nokogiri/nokogiri.jar and lib/*.jar should be in your classpath and lib/nokogiri should be in your load path. Or, you may choose to install the gem to your JRuby. For example, after you could build pure Java Nokogiri successfully, you can install the gem as in below:
+After you could build pure Java Nokogiri successfully, you may get stared by using Nokogiri's jars and Ruby libraries, or Nokogiri gem.
+
+If you prefer using lib/nokogiri/nokogiri.jar and lib/*.jar, you need to have the path to lib/nokogiri in your $LOAD_PATH. For example,
+<pre>jruby -I/Users/yoko/Projects/nokogiri/lib -S irb</pre><pre><notextile>$ jruby -S irb
+irb(main):001:0> $LOAD_PATH << "/Users/yoko/Projects/nokogiri/lib"</notextile></pre>
+or add <code>$LOAD_PATH << "/Users/yoko/Projects/nokogiri/lib"</code> in your Ruby file.
+
+If you choose the gem, install it in your JRuby like other gems as in below:
 
 <pre>jruby -S rake java:gem
 jruby -S gem install path-to-nokogiri-home/pkg/nokogiri-1.4.0.20100415101221-java.gem
