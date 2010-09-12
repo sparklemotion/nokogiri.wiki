@@ -4,9 +4,33 @@ Nokogiri is a simple HTML / XML parser with much of it's interface borrowed from
 
 [libxml]http://xmlsoft.org
 
+h2. Installation
+
+Installation is very easy.  Just use the following command:
+
+<pre>gem install nokogiri</pre>
+
 Learn how to [[Generate]] HTML.
 
-Here is how to parse HTML:
+h2. Quick start to parsing HTML
+
+Parsing HTML is easy, and you can take advantage of CSS selectors or XPath queries to find things in your document:
+
+<pre>
+<code lang='ruby'>require 'open-uri'
+require 'nokogiri'
+
+# Perform a google search
+doc = Nokogiri::HTML(open('http://google.com/search?q=tenderlove'))
+
+# Print out each link using a CSS selector
+doc.css('h3.r > a.l').each do |link|
+  puts link.content
+end</code>
+</pre>
+
+Here is an example parsing some HTML and searching it using a combination of CSS selectors and XPath selectors:
+
 <pre>
 <code lang='ruby'>require 'nokogiri'
 
@@ -45,7 +69,5 @@ end
 
 ###
 # Find attributes and their values
-doc.search('a').first['href']
-
-</code>
+doc.search('a').first['href']</code>
 </pre>
