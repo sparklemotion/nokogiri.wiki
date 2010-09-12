@@ -1,62 +1,45 @@
 h1. What is "pure Java" Nokogiri?
 
-Pure Java version of Nokogiri is a Java port for JRuby. Currently, FFI version of Nokogiri works on JRuby via FFI library, and it needs libxml2 installed. On the other hand, pure Java version doesn't use libxml2 and FFI library. Nokogiri's libxml2 dependent methods have been reimplemented by Apache Xerces, nekoHTML, and a couple of pure Java APIs. This means we don't have limitation to use Nokogiri even on a pure Java environment. Yes, Nokogiri will be available on Google App Engine soon. At this moment, pure Java version is on the way to the first release, and has 1 failure and 1 error reported from rake test on "java" branch.
-Pure Java version has one more branch, "java-merge." This branch is to merge master branch to java since the version of master is 1.4.1 (almost 1.4.2) while java branch is based on 1.4.0. Naturally, bunch of failures and errors are reported from rake test on java-merge. Thus "java" branch is for people who want to give pure Java Nokogiri a try. If you want to use it, your branch is "java." If you want to work for bug fixes, your branch will be "java-merge."
+Pure Java version of Nokogiri is a Java port for JRuby. Currently, FFI version of Nokogiri works on JRuby via FFI library, which needs libxml2 installed. On the other hand, pure Java version doesn't use libxml2 and FFI library. Nokogiri's libxml2 dependent methods have been reimplemented by Apache Xerces, nekoHTML, and a couple of pure Java APIs. This means we don't have limitation to use Nokogiri even on a pure Java environment. Yes, Nokogiri is available on Google App Engine. At this moment, pure Java version is on the way to the first release, and has 1 failure and 1 error reported from rake test on "master" branch. Currently, 1.5.0.beta.2 is out. If you want to use it, install with --pre.
 
-h2. How to build
+h2. Installation
 
-Since pure Java version of Nokogiri is not yet finished, there is no downloadable archive so far. You need to clone the source and build it. Charlie wrote a nice, easy-to follow blog entry, "
-Nokogiri Java Port: Help Us Finish It!":charlie, which will help you, definitely.
+bc. gem install nokogiri --pre
 
-You can build on JDK5, but you need JDK6 if you use W3C XML Schema. JRuby 1.5.0 is better than older versions.
+h3. You need
+* JDK 1.6.0 and later
+* JRuby 1.5.1 and later
 
-[charlie]http://blog.headius.com/2010/04/nokogiri-java-port-help-us-finish-it.html
+h2. Google App Engine
 
-h2. Quick start
+Nokogiri 1.5.0.beta.2 version needs a small hack to run with google-appengine gem.
 
-After you could build pure Java Nokogiri successfully, you may get stared by using Nokogiri's jars and Ruby libraries, or Nokogiri gem.
+1) Comment out five require xxx.jar lines in .gems/bundler_gems/jruby/1.8/gems/nokogiri-1.5.0.beta.2-java/lib/nokogiri.rb
 
-If you prefer using Nokogiri's jars and Ruby libraries, you need to have the path to lib/nokogiri in your $LOAD_PATH. For example,
-<pre>jruby -I/Users/yoko/Projects/nokogiri/lib -S irb</pre><pre><notextile>$ jruby -S irb
-irb(main):001:0> $LOAD_PATH << "/Users/yoko/Projects/nokogiri/lib"</notextile></pre>
-or add <code>$LOAD_PATH << "/Users/yoko/Projects/nokogiri/lib"</code> in your Ruby file.
+bc.  
+  1 # -*- coding: utf-8 -*-
+  2 # Modify the PATH on windows so that the external DLLs will get loaded.
+  3
+  4 require 'rbconfig'
+  5 ENV['PATH'] = [File.expand_path(
+  6 File.join(File.dirname(__FILE__), "..", "ext", "nokogiri")
+  7 ), ENV['PATH']].compact.join(';') if RbConfig::CONFIG['host_os'] =~ /(mswin|mingw)/i
+  8
+  9 if defined?(RUBY_ENGINE) && RUBY_ENGINE == "jruby"
+ 10 # require 'isorelax.jar'
+ 11 # require 'jing.jar'
+ 12 # require 'nekohtml.jar'
+ 13 # require 'nekodtd.jar'
+ 14 # require 'xercesImpl.jar'
+ 15 require 'nokogiri/nokogiri'
+ 16 else
+ 17 require 'nokogiri/nokogiri'
+ 18 end
 
-If you choose the gem, install it in your JRuby like other gems as in below:
+2) Remove WEB-INF/lib/gems.jar (if you have this file)
+3) Restart the server
 
-<pre>jruby -S rake java:gem
-jruby -S gem install path-to-nokogiri-home/pkg/nokogiri-1.4.0.20100415101221-java.gem
-Successfully installed nokogiri-1.4.0.20100415101221-java
-1 gem installed
-Installing ri documentation for nokogiri-1.4.0.20100415101221-java...(snip)</pre>
-
-Make sure your JRuby has pure Java Nokogiri.
-<pre>$ jruby -S gem list
-<notextile>*** LOCAL GEMS ***
-hoe (2.6.0)
-jruby-openssl (0.6)
-json_pure (1.2.4)
-nokogiri (1.4.0.20100415101221)
-rake (0.8.7)
-rubyforge (2.0.4)
-sources (0.0.1)</notextile></pre>
-
-Let's try this simple example.
-<pre><notextile>$ jruby -S irb
-irb(main):001:0> require 'rubygems'
-=> true
-irb(main):002:0> require 'nokogiri'
-=> true
-irb(main):003:0> doc = Nokogiri::XML "&lt;root>&lt;foo />&lt;quux />&lt;/root>"
-=> #&lt;Nokogiri::XML::Document:0x7e4 name="document" children=[#&lt;Nokogiri::XML::Element:0x7e2 name="root" children=[#&lt;Nokogiri::XML::Element:0x7de name="foo">, #&lt;Nokogiri::XML::Element:0x7e0 name="quux">]>]>
-irb(main):004:0> doc.to_xml
-=> "&lt;?xml version=\"1.0\"?>\n&lt;root>\n  &lt;foo/>&lt;quux/>\n&lt;/root>\n\n"
-irb(main):005:0> node = doc.at_css("foo")
-=> #&lt;Nokogiri::XML::Element:0x7de name="foo">
-irb(main):006:0> node.next_element
-=> #&lt;Nokogiri::XML::Element:0x7e6 name="quux">
-irb(main):007:0></notextile> </pre>
-
-Worked? If you have a question, go to "nokogiri-talk":http://groups.google.com/group/nokogiri-talk?hl=en.
+Then, Nokogiri will start working. This bug was fixed in master, so 1.5.0 final release won't have this problem.
 
 h2. Pure Java Specific Rules
 
@@ -88,3 +71,12 @@ p ns, frag.children.first.namespace</pre></notextile>
 produces:
 <pre><code><#(Namespace:0xa40 { prefix = "bar", href = "http://google.com/" })>
 <#(Namespace:0xa46 { prefix = "bar", href = "http://google.com/" })></code></pre>
+
+h2. Get Involved: how to build
+
+If you want to help pure Java Nokogiri,  you need to build it after cloning the source. Charlie wrote a nice, easy-to follow blog entry, "
+Nokogiri Java Port: Help Us Finish It!":charlie, which will help you, definitely. 
+
+[charlie]http://blog.headius.com/2010/04/nokogiri-java-port-help-us-finish-it.html
+
+Don't forget. The codebase of pure Java Nokogiri has been merged into master. You don't need to checkout any branch.
