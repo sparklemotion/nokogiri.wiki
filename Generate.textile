@@ -1,0 +1,31 @@
+<pre>
+<code>
+require 'nokogiri'
+
+builder = Nokogiri::HTML::Builder.new {
+  html {
+    head {
+      script {
+        text "alert('hello world');"
+      }
+      style {
+        text "div#thing { background: red; }"
+      }
+      title "Awesome Page"
+    }
+    body {
+      div.rad.thing! {
+        h1 "This is an h1"
+        text "This is a div with class 'rad' and id 'thing'"
+
+        div( :my_attribute => 'one' ) {
+          h2 "awesome"
+        }
+      }
+    }
+  }
+}
+
+puts builder.to_html
+</code>
+</pre>
