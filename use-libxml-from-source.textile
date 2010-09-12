@@ -22,4 +22,4 @@ sudo make install
 cd ..
 
 # now install nokogiri and specify where to get libxml2 from
-sudo gem install nokogiri -- -with-xml2-include=/usr/local/include/libxml2 --with-xml2-lib=/usr/local/lib
+sudo gem install nokogiri -- --with-xml2-include=/usr/local/include/libxml2 --with-xml2-lib=/usr/local/lib
