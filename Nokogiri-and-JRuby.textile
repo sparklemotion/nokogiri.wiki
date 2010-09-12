@@ -1,0 +1,5 @@
+Nokogiri currently relies upon ObjectSpace so you need to pass '-X+O' to JRuby to enable it
+
+For example, with Webrat and Cucumber:
+
+> jruby -X+O -S cucumber
