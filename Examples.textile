@@ -42,3 +42,7 @@ previous_element_h1 = search_for_previous_element(@start_here,"h1")
 puts previous_element_h1
 </code>
 </pre>
+
+h2. Other Examples
+
+Articles tagged "Nokogiri":http://stackoverflow.com/questions/tagged/nokogiri on stackoverflow.com are another good resource for Nokogiri examples. 
