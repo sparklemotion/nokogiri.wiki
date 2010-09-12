@@ -1,6 +1,5 @@
 <pre>
-<code>
-require 'nokogiri'
+<code>require 'nokogiri'
 
 builder = Nokogiri::HTML::Builder.new {
   html {
