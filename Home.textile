@@ -1,5 +1,8 @@
 Welcome to the nokogiri wiki!
 
+Learn how to [[Generate HTML]].
+
+Here is how to parse HTML:
 <pre>
 <code lang='ruby'>require 'nokogiri'
 
