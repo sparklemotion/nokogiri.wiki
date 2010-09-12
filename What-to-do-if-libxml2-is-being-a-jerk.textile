@@ -1,10 +1,15 @@
 If you're having install issues on OSX with libxml2,
 
-* make sure you've installed libxml2 and libxslt along with their dev packages. Using fink, 
-
+* make sure you've installed libxml2 and libxslt along with their dev packages.
+** Using fink,
   @sudo fink install libxml2 libxml2-shlibs libxml2-bin libxslt libxslt-shlibs libxslt-bin@
+** Using macports,
+@sudo port install libxml2 libxslt@
 
-* Specify the libxml2 and libxslt dirs for the installer. If you're using fink, 
-   @gem install nokogiri -- --with-xml2-include=/sw/include/libxml2 --with-xml2-lib=/sw/lib --with-xslt-dir=/sw@
-  If you installed the libs from source into /usr/local:
+* Specify the libxml2 and libxslt dirs for the installer. 
+** If you're using fink, 
+@gem install nokogiri -- --with-xml2-include=/sw/include/libxml2 --with-xml2-lib=/sw/lib --with-xslt-dir=/sw@
+** If you're using macports, 
+@gem install nokogiri -- --with-xml2-include=/opt/local/include/libxml2 --with-xml2-lib=/opt/local/lib --with-xslt-dir=/opt/local@
+** If you installed the libs from source into /usr/local:
    @gem install nokogiri -- --with-xml2-include=/usr/local/include/libxml2 --with-xml2-lib=/usr/local/lib --with-xslt-dir=/usr/local@
