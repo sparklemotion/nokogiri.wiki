@@ -1,6 +1,6 @@
 Welcome to the nokogiri wiki!
 
-Learn how to [[Generate]] HTML.
+Learn how to "Generate HTML"[[Generate]].
 
 Here is how to parse HTML:
 <pre>
