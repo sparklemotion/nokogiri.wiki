@@ -2,6 +2,8 @@ h1. What is "pure Java" Nokogiri?
 
 Pure Java version of Nokogiri is a Java port for JRuby. Currently, FFI version of Nokogiri works on JRuby via FFI library, which needs libxml2 installed. On the other hand, pure Java version doesn't use libxml2 and FFI library. Nokogiri's libxml2 dependent methods have been reimplemented by Apache Xerces, nekoHTML, and a couple of pure Java APIs. This means we don't have limitation to use Nokogiri even on a pure Java environment. Yes, Nokogiri is available on Google App Engine. At this moment, pure Java version is on the way to the first release, and has 1 failure and 1 error reported from rake test on "master" branch. Currently, 1.5.0.beta.2 is out. If you want to use it, install with --pre.
 
+Please note. Although rake test reports very few problems, pure Java Nokogiri still has weird behaviors in some areas. For example, handling spaces is not the same as cRuby version.
+
 h2. Installation
 
 bc. gem install nokogiri --pre
@@ -40,6 +42,8 @@ bc.
 3) Restart the server
 
 Then, Nokogiri will start working. This bug was fixed in master, so 1.5.0 final release won't have this problem.
+
+Please note. Pure Java Nokogiri is not yet fully tested on Google App Engine. There might be GAE specific problems.
 
 h2. Pure Java Specific Rules
 
