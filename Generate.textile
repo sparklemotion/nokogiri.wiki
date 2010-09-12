@@ -26,6 +26,5 @@ require 'nokogiri'
   }
 end
 
-puts @builder.to_html
-</code>
+puts @builder.to_html</code>
 </pre>
