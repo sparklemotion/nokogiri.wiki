@@ -1,1 +1,3 @@
 See "what-to-do-if-libxml2-is-being-a-jerk":what-to-do-if-libxml2-is-being-a-jerk
+
+For help installing nokogiri with libxml & libxslt built from source see here: [[use-libxml-from-source]]
