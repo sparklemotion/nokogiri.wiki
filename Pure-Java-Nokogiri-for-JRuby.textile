@@ -1,8 +1,8 @@
 h1. What is "pure Java" Nokogiri?
 
-Pure Java version of Nokogiri is a Java port for JRuby. Currently, FFI version of Nokogiri works on JRuby via FFI library, which needs libxml2 installed. On the other hand, pure Java version doesn't use libxml2 and FFI library. Nokogiri's libxml2 dependent methods have been reimplemented by Apache Xerces, nekoHTML, and a couple of pure Java APIs. This means we don't have limitation to use Nokogiri even on a pure Java environment. Yes, Nokogiri is available on Google App Engine. At this moment, pure Java version is on the way to the first release, and has 1 failure and 1 error reported from rake test on "master" branch. Currently, 1.5.0.beta.2 is out. If you want to use it, install with --pre.
+Pure Java version of Nokogiri is a Java port for JRuby. Currently, FFI version of Nokogiri works on JRuby via FFI library, which needs libxml2 installed. On the other hand, pure Java version doesn't use libxml2 and FFI library. Nokogiri's libxml2 dependent methods have been reimplemented by Apache Xerces, nekoHTML, and a couple of pure Java APIs. This means we don't have limitation to use Nokogiri even on a pure Java environment. Yes, Nokogiri is available on Google App Engine. At this moment, pure Java version is on the way to the first release, and has 1 failure, 1 error and 2 skips (ffi version also skips two) reported from rake test on "master" branch. Currently, 1.5.0.beta.3 is out. If you want to use it, install with --pre.
 
-Please note. Although rake test reports very few problems, pure Java Nokogiri still has weird behaviors in some areas. For example, handling spaces is not the same as cRuby version.
+Try pure Java version out and give us your feedback. If you find a bug, file it with "pure-java" tag. 
 
 h2. Installation
 
@@ -14,7 +14,7 @@ h3. You need
 
 h2. Google App Engine
 
-Nokogiri 1.5.0.beta.2 version needs a small hack to run with google-appengine gem.
+Nokogiri 1.5.0.beta.3 works fine on Google App Engine. But, if you are using 1.5.0.beta.2, you need a small hack to run with google-appengine gem.
 
 1) Comment out five require xxx.jar lines in .gems/bundler_gems/jruby/1.8/gems/nokogiri-1.5.0.beta.2-java/lib/nokogiri.rb
 
@@ -61,20 +61,9 @@ h3. Public ID in DOCTYPE declaration
 Don't forget to write the second parameter.
 <pre>&lt;!DOCTYPE foo PUBLIC "bar" ""></pre>
 
-h3. Namespace in fragment
+h3. W3C XML Schema validation
 
-Java API needs a correct namespace declaration even when parsing a fragment. Pure Java version adds the namespace declaration to the given fragment internally if needed. This might cause an error when exactly the same Namespace instance is required. For example, the code below:
-<notextile><pre>doc = Nokogiri::XML <<-EOX
-  &lt;root xmlns:foo="http://flavorjon.es/" xmlns:bar="http://google.com/">
-    &lt;foo:existing>&lt;/foo:existing>
-  &lt;/root>
-EOX
-ns = doc.root.namespace_definitions.detect { |x| x.prefix == "bar" }
-frag = doc.fragment "&lt;bar:newnode>&lt;/bar:newnode>"
-p ns, frag.children.first.namespace</pre></notextile>
-produces:
-<pre><code><#(Namespace:0xa40 { prefix = "bar", href = "http://google.com/" })>
-<#(Namespace:0xa46 { prefix = "bar", href = "http://google.com/" })></code></pre>
+Xerces strictly checks whether a  document is valid based on a given schema, while libxml does not. This behavior is unable to adjust to the one of libxml. Please be aware if XML Schema validation fails only on pure Java version.
 
 h3. XSLT.register method
 
