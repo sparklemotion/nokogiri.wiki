@@ -45,3 +45,5 @@ end
 puts @builder.doc.inner_html 
 # <ul><li>hello</li></ul></code>
 </pre>
+
+How do you add comments like `&lt;!-- this is a comment --&gt;`?
