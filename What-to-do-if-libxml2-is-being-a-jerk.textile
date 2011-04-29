@@ -13,3 +13,10 @@ If you're having install issues on OSX with libxml2,
 ** Using source,
    For help installing nokogiri with libxml & libxslt built from source see here: [[use-libxml-from-source]]
    @gem install nokogiri -- --with-xml2-include=/usr/local/include/libxml2 --with-xml2-lib=/usr/local/lib --with-xslt-dir=/usr/local@
+* For bundler, use bundle-config so "bundle" commands will use this automagically in the future!
+** If you're using fink, 
+  @bundle config build.nokogiri --with-xml2-include=/sw/include/libxml2 --with-xml2-lib=/sw/lib --with-xslt-dir=/sw@
+** If you're using macports, 
+  @bundle config build.nokogiri --with-xml2-include=/opt/local/include/libxml2 --with-xml2-lib=/opt/local/lib --with-xslt-dir=/opt/local@
+** Using source,
+  @bundle config build.nokogiri --with-xml2-include=/usr/local/include/libxml2 --with-xml2-lib=/usr/local/lib --with-xslt-dir=/usr/local@
