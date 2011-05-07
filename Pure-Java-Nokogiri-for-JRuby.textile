@@ -1,8 +1,8 @@
 h1. What is "pure Java" Nokogiri?
 
-Pure Java version of Nokogiri is a Java port for JRuby. Currently, FFI version of Nokogiri works on JRuby via FFI library, which needs libxml2 installed. On the other hand, pure Java version doesn't use libxml2 and FFI library. Nokogiri's libxml2 dependent methods have been reimplemented by Apache Xerces, nekoHTML, and a couple of pure Java APIs. This means we don't have limitation to use Nokogiri even on a pure Java environment. Yes, Nokogiri is available on Google App Engine. At this moment, pure Java version is on the way to the first release, and has 1 failure, 1 error and 2 skips (ffi version also skips two) reported from rake test on "master" branch. Currently, 1.5.0.beta.3 is out. If you want to use it, install with --pre.
+Pure Java version of Nokogiri is a Java port for JRuby. When Nokogiri 1.5.x is used on JRuby, pure Java version works on it. Nokogiri 1.4.x and before, FFI version of Nokogiri works on JRuby via FFI library, which needs libxml2/libxslt installed. On the other hand, pure Java version doesn't use libxml2/libxslt and FFI library. Instead, it uses Apache Xerces, nekoHTML, and a couple of pure Java APIs. Nokogiri's methods implemented by C libraries have been reimplemented by Java. This means we don't have any limitation to use Nokogiri on various environment. It works even on a pure Java environment, such as Google App Engine. At this moment, pure Java version is on the way to the first release, and has 1 failure, 1 error and 2 skips (ffi version also skips two) reported from rake test on "master" branch. Currently, 1.5.0.beta.4 is the latest. If you want to use it, install gem with --pre.
 
-Try pure Java version out and give us your feedback. If you find a bug, file it with "pure-java" tag. 
+Give pure Java version a try and let us know your impression. If you find a bug, file it with "pure-java" tag. 
 
 h2. Installation
 
@@ -14,7 +14,7 @@ h3. You need
 
 h2. Google App Engine
 
-Nokogiri 1.5.0.beta.3 works fine on Google App Engine. But, if you are using 1.5.0.beta.2, you need a small hack to run with google-appengine gem.
+Nokogiri 1.5.0.beta.3 or later works fine on Google App Engine. But, if you are using 1.5.0.beta.2, you need a small hack to run with google-appengine gem.
 
 1) Comment out five require xxx.jar lines in .gems/bundler_gems/jruby/1.8/gems/nokogiri-1.5.0.beta.2-java/lib/nokogiri.rb
 
@@ -49,6 +49,11 @@ h2. Pure Java Specific Rules
 
 Porting to Java is not easy. Contributors have struggled over the different behaviors between libxml2 and Xerces. Almost all Nokogiri API are implemented as they are, but some were very hard to make. Thus, pure Java version has a few specific rules. Please be aware followings when you use pure Java version.
 
+h3. Order of attributes
+
+Many users complain that an order of attributes are not the same as an input document. When Xerces parses the document, this happens. However, this is not a bug. XML specification doesn't say the order must be retained. A behavior of Xerces on the attributes order is correct in terms of XML processing. Xerces creates a "logically" correct DOM tree.
+
+
 h3. DTD validation
 
 Add "dtdvalid" option when a document is read.
@@ -71,7 +76,9 @@ Pure Java version doesn't support XSLT.register method. This method is used for 
 
 h2. Get Involved: how to build
 
-If you want to help pure Java Nokogiri,  you need to build it after cloning the source. Charlie wrote a nice, easy-to follow blog entry, "
+If you want to help pure Java Nokogiri,  you need to build it after cloning the source. As of 1.5.0.beta.4, building pure Java Nokogiri got much easier. See "http://groups.google.com/group/nokogiri-talk/browse_thread/thread/8f58feca3b25fcdc":http://groups.google.com/group/nokogiri-talk/browse_thread/thread/8f58feca3b25fcdc for details.
+
+Nokogiri 1.5.0.beta.3 and before, you need a bit complicated steps. Charlie wrote a nice, easy-to follow blog entry, "
 Nokogiri Java Port: Help Us Finish It!":charlie, which will help you, definitely. 
 
 [charlie]http://blog.headius.com/2010/04/nokogiri-java-port-help-us-finish-it.html
