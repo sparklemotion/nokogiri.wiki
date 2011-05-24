@@ -45,6 +45,21 @@ Then, Nokogiri will start working. This bug was fixed in master, so 1.5.0 final 
 
 Please note. Pure Java Nokogiri is not yet fully tested on Google App Engine. There might be GAE specific problems.
 
+h2. Java Integration
+
+Pure Java version has methods to handle org.w3c.dom.Document type object directly. When you might want to manipulate XML document using Nokgoiri API then send it back to Java API. For such cases, these two methods will help you.
+
+**Class Nokogiri::XML::Document**
+Public Class Method
+
+bc.    wrap(document)
+      Wrap org.w3c.dom.Document object and return Nokogiri::XML::Document
+
+Public Instance Method
+
+bc.    to_java()
+      Return org.w3c.dom.Document object of this Nokogiri::XML::Document
+
 h2. Pure Java Specific Rules
 
 Porting to Java is not easy. Contributors have struggled over the different behaviors between libxml2 and Xerces. Almost all Nokogiri API are implemented as they are, but some were very hard to make. Thus, pure Java version has a few specific rules. Please be aware followings when you use pure Java version.
