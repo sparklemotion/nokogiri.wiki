@@ -6,7 +6,7 @@ Give pure Java version a try and let us know your impression. If you find a bug,
 
 h2. Installation
 
-bc. gem install nokogiri --pre
+bc. gem install nokogiri
 
 h3. You need
 * JDK 1.6.0 and later
