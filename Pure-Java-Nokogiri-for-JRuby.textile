@@ -1,6 +1,6 @@
 h1. What is "pure Java" Nokogiri?
 
-Pure Java version of Nokogiri is a Java port for JRuby. When Nokogiri 1.5.x is used on JRuby, pure Java version works on it. Nokogiri 1.4.x and before, FFI version of Nokogiri works on JRuby via FFI library, which needs libxml2/libxslt installed. On the other hand, pure Java version doesn't use libxml2/libxslt and FFI library. Instead, it uses Apache Xerces, nekoHTML, and a couple of pure Java APIs. Nokogiri's methods implemented by C libraries have been reimplemented by Java. This means we don't have any limitation to use Nokogiri on various environment. It works even on a pure Java environment, such as Google App Engine. At this moment, pure Java version is on the way to the first release, and has 1 failure, 1 error and 2 skips (ffi version also skips two) reported from rake test on "master" branch. Currently, 1.5.0.beta.4 is the latest. If you want to use it, install gem with --pre.
+Pure Java version of Nokogiri is a Java port for JRuby. When Nokogiri 1.5.x is used on JRuby, pure Java version starts working on it. Nokogiri 1.4.x and before, FFI version of Nokogiri works on JRuby via FFI library, which needs libxml2/libxslt installed. On the other hand, pure Java version doesn't use libxml2/libxslt and FFI library. It uses Apache Xerces, nekoHTML, and a couple of pure Java APIs. Nokogiri's methods implemented by C libraries have been reimplemented by Java. This means we don't have any limitation to use Nokogiri on various environment. It works even on a pure Java environment, such as Google App Engine. Also, it works on Windows platform painlessly. Pure Java version has been finally release on Jul 1, 2011. 
 
 Give pure Java version a try and let us know your impression. If you find a bug, file it with "pure-java" tag. 
 
@@ -11,6 +11,15 @@ bc. gem install nokogiri
 h3. You need
 * JDK 1.6.0 and later
 * JRuby 1.5.1 and later
+
+h2. Java APIs
+
+Pure Java Nokogiri uses Java APIs below:
+* CyberNeko HTML Parser 1.9.12 - "http://nekohtml.sourceforge.net/":http://nekohtml.sourceforge.net/
+* CyberNeko DTD Converter 0.1.11 - "http://people.apache.org/~andyc/neko/doc/dtd/index.html":http://people.apache.org/~andyc/neko/doc/dtd/index.html
+* Apache Xerces2 Java 2.9.0 - "http://xerces.apache.org/":http://xerces.apache.org/
+* Jing 20081028 - A RELAX NG validator in Java; "http://www.thaiopensource.com/relaxng/jing.html":http://www.thaiopensource.com/relaxng/jing.html
+* iso-relax - RELAX Core; "http://www.xml.gr.jp/relax/":http://www.xml.gr.jp/relax/
 
 h2. Google App Engine
 
