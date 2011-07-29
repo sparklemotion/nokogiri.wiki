@@ -2,4 +2,5 @@ If you know jQuery and want to use Nokogiri for similar tasks, this is the page 
 
 Browse by the jQuery API section:
 
-[[Traversing|From jQuery Traversing]]
+- [[Manipulation|From jQuery Manipulation]]
+- [[Traversing|From jQuery Traversing]]
