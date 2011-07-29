@@ -1,3 +1,5 @@
+[[‹ Part of the “Nokogiri for jQuery Users” series|From jQuery]]
+
 Each jQuery traversing method is listed with its description (from the [jQuery documentation](http://api.jquery.com/category/traversing/)) and the Nokogiri recipe or equivalent.
 
 ### $('selector')
