@@ -1,16 +1,24 @@
 jQuery Manipulation methods (and their [descriptions](http://api.jquery.com/category/manipulation/)) along with Nokogiri equivalents.
 
-To document.
-
-
-To document.
-
 ### .addClass()
 
 > Adds the specified class(es) to each of the set of matched elements.
 
+Nokogiri (given `name` = the class name):
 
-To document.
+    node_set.add_class(name)
+
+(See [add_class](http://nokogiri.rubyforge.org/nokogiri/Nokogiri/XML/NodeSet.html#M000264).)
+
+Or on just one node:
+
+    doc.search('a').each do |anchor|
+      anchor.inner_text = "hello!"
+      anchor['class'] ||= ""
+      anchor['class'] = anchor['class'] << " " << name
+    end
+
+[via StackOverflow](http://stackoverflow.com/questions/4841238/add-a-class-to-an-element-with-nokogiri)
 
 ### .after()
 
@@ -281,3 +289,5 @@ To document.
 ### .wrapInner()
 
 > Wrap an HTML structure around the content of each element in the set of matched elements.
+
+To document.
