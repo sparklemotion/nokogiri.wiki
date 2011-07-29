@@ -19,7 +19,7 @@ Or [on just one node](http://stackoverflow.com/questions/4841238/add-a-class-to-
 
 This should be less verbose, but more opaque — you are creating a NodeSet with just the one node, and then using `NodeSet#add_class`: 
 
-    `Nokogiri::NodeSet.new(my_node.document, [my_node]).add_class(name)`
+    Nokogiri::NodeSet.new(my_node.document, [my_node]).add_class(name)
 
 ### .after()
 
