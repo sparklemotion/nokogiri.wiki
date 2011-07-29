@@ -45,8 +45,13 @@ To document.
 
 > Get the value of an attribute for the first element in the set of matched elements.
 
+Nokogiri: `attr(key, value=nil, &blk)`
 
-To document.
+> Set the attribute key to `value` or the return value of `blk` (a block) on all Node objects in the NodeSet.
+
+Also note that `set` is an alias for `attr`; and to remove an attribute, you can call `remove_attr`.
+
+[More here](http://nokogiri.rubyforge.org/nokogiri/Nokogiri/XML/NodeSet.html).
 
 ### .before()
 
