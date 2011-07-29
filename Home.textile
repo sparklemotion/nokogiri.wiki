@@ -72,5 +72,8 @@ end
 doc.search('a').first['href']</code>
 </pre>
 
+h2. Further Information
 
-New, incomplete guide (please contribute): **[[“Nokogiri for jQuery Users” series|From jQuery]]**
+* "Nokogiri Class & Method Documentation":http://nokogiri.rubyforge.org/nokogiri/Nokogiri.html
+
+*  New, incomplete guide (please contribute): **[[“Nokogiri for jQuery Users” series|From jQuery]]**
