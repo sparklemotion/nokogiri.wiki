@@ -1,3 +1,5 @@
+[[‹ Part of the “Nokogiri for jQuery Users” series|From jQuery]]
+
 ### .each()
 
 > Iterate over a jQuery object, executing a function for each matched element.
