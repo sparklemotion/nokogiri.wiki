@@ -71,3 +71,6 @@ end
 # Find attributes and their values
 doc.search('a').first['href']</code>
 </pre>
+
+
+New, incomplete guide (please contribute): **[[“Nokogiri for jQuery Users” series|From jQuery]]**
