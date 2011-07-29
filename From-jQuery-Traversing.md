@@ -8,7 +8,7 @@ See `.find()` on this page.
 
 > Add elements to the set of matched elements.
 
-(I think the Nokogiri equivalent is to collect element references in an actual Ruby collection/array of some sort.)
+Note that a `NodeSet` can be joined with another `NodeSet` using the `+` operator in Nokogiri.
 
 
 ### .andSelf()
