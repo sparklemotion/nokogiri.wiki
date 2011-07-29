@@ -32,7 +32,7 @@ On a `Node`, `.after` works as you would expect.
 
 On a `NodeSet`, the jQuery equivalent would be:
 
-    my_node_set.each |node|
+    my_node_set.each do |node|
       node.after content
     end
 
