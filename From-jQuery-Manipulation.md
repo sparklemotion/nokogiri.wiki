@@ -1,3 +1,5 @@
+[[‹ Part of the “Nokogiri for jQuery Users” series|From jQuery]]
+
 jQuery Manipulation methods (and their [descriptions](http://api.jquery.com/category/manipulation/)) along with Nokogiri equivalents.
 
 ### .addClass()
