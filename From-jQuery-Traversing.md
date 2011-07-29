@@ -69,7 +69,7 @@ To document.
 
 > Get the descendants of each element in the current set of matched elements, filtered by a selector, jQuery object, or element.
 
-Nokogiri equivalent: `.css(selector)`. Or you can use an XPath expression.
+Nokogiri equivalent: `.css(selector)`. Or you can use an XPath expression - see [`NodeSet#search`](http://nokogiri.rubyforge.org/nokogiri/Nokogiri/XML/NodeSet.html#M000250) and [`Node#xpath`](http://nokogiri.rubyforge.org/nokogiri/Nokogiri/XML/Node.html#M000241)
 
 ### .first()
 
