@@ -26,8 +26,15 @@ Or on just one node:
 
 > Insert content, specified by the parameter, after each element in the set of matched elements.
 
+In Nokogiri, it matters whether `.after` is called on a `Node` or `NodeSet`. Calling `.after` on a `NodeSet` only inserts content _after the last `Node` in the `NodeSet`_ (equivalent to `my_node_set.last.after(content)`).
 
-To document.
+On a `Node`, `.after` works as you would expect.
+
+On a `NodeSet`, the jQuery equivalent would be:
+
+    my_node_set.each |node|
+      node.after content
+    end
 
 ### .append()
 
@@ -59,8 +66,7 @@ Also note that `set` is an alias for `attr`; and to remove an attribute, you can
 
 > Insert content, specified by the parameter, before each element in the set of matched elements.
 
-
-To document.
+Nokogiri `.before` inserts the content _only before the first `Node` in a `NodeSet`_. See .after() on this page.
 
 ### .clone()
 
