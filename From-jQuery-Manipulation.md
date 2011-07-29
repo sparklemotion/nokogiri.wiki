@@ -12,15 +12,14 @@ Nokogiri (given `name` = the class name):
 
 (See [add_class](http://nokogiri.rubyforge.org/nokogiri/Nokogiri/XML/NodeSet.html#M000264).)
 
-Or on just one node:
+Or [on just one node](http://stackoverflow.com/questions/4841238/add-a-class-to-an-element-with-nokogiri):
 
-    doc.search('a').each do |anchor|
-      anchor.inner_text = "hello!"
-      anchor['class'] ||= ""
-      anchor['class'] = anchor['class'] << " " << name
-    end
+    my_node['class'] ||= ""
+    my_node['class'] = my_node['class'] << " " << name
 
-[via StackOverflow](http://stackoverflow.com/questions/4841238/add-a-class-to-an-element-with-nokogiri)
+This should be less verbose, but more opaque — you are creating a NodeSet with just the one node, and then using `NodeSet#add_class`: 
+
+    `Nokogiri::NodeSet.new(my_node.document, [my_node]).add_class(name)`
 
 ### .after()
 
