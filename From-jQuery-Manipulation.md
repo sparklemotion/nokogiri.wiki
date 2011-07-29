@@ -35,12 +35,22 @@ On a `NodeSet`, the jQuery equivalent would be:
       node.after content
     end
 
+See also `Node#add_next_sibling`.
+
 ### .append()
 
 > Insert content, specified by the parameter, to the end of each element in the set of matched elements.
 
+On one `Node`:
 
-To document.
+    my_node.add_child some_child   # also returns the new child node
+
+On a `NodeSet`:
+
+    node_set.each do |node|
+      # create the new child perhaps using Nokogiri::XML::Builder
+      node.add_child new_child
+    end
 
 ### .appendTo()
 
@@ -65,7 +75,7 @@ Also note that `set` is an alias for `attr`; and to remove an attribute, you can
 
 > Insert content, specified by the parameter, before each element in the set of matched elements.
 
-Nokogiri `.before` inserts the content _only before the first `Node` in a `NodeSet`_. See .after() on this page.
+Nokogiri `.before` inserts the content _only before the first `Node` in a `NodeSet`_. See .after() on this page, and also `Node#add_previous_sibling`.
 
 ### .clone()
 
@@ -176,7 +186,20 @@ To document.
 > Insert content, specified by the parameter, to the beginning of each element in the set of matched elements.
 
 
-To document.
+On one `Node`:
+
+    my_node.children.first.before content
+    # or perhaps:
+    my_node.children.first.add_previous_sibling node
+
+On a `NodeSet`:
+
+    node_set.each do |node|
+      node.children.first.before content
+      # Or perhaps
+      # create the new child perhaps using Nokogiri::XML::Builder
+      node.children.first.add_previous_sibling new_child
+    end
 
 ### .prependTo()
 
