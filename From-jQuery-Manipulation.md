@@ -86,8 +86,7 @@ To document.
 
 > Remove the set of matched elements from the DOM.
 
-
-To document.
+Nokogiri `NodeSet#remove` (an alias of `NodeSet#unlink`).
 
 ### .empty()
 
@@ -198,8 +197,7 @@ To document.
 
 > Remove the set of matched elements from the DOM.
 
-
-To document.
+Nokogiri `NodeSet#remove` (an alias of `NodeSet#unlink`).
 
 ### .removeAttr()
 
