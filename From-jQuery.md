@@ -6,6 +6,6 @@ _Note that this wiki page & sub-pages are **incomplete** and were not started by
 
 Browse by the jQuery API section:
 
-- **[[Manipulation|From jQuery Manipulation]]**
-- **[[Miscellaneous|From jQuery Miscellaneous]]**
-- **[[Traversing|From jQuery Traversing]]**
+- **[[Manipulation|From jQuery Manipulation]]** – incl. `addClass`, `remove`, `html`
+- **[[Miscellaneous|From jQuery Miscellaneous]]** – incl. `each`, `size`
+- **[[Traversing|From jQuery Traversing]]** – incl. `parents`, `closest`, `find`
