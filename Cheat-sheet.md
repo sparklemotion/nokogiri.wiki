@@ -1,4 +1,6 @@
-Topics not covered: RelaxNG validation, Slop, SAX parsing
+A digest of most of the methods documented at [nokogiri.org](http://nokogiri.org/)
+
+Topics not covered: [RelaxNG validation](http://nokogiri.org/Nokogiri/XML/RelaxNG.html), [Slop](http://nokogiri.org/Nokogiri/Decorators/Slop.html), [SAX Parsing](http://nokogiri.org/Nokogiri/XML/SAX.html), or [Builder](http://nokogiri.org/Nokogiri/XML/Builder.html)
 See also: http://cheat.errtheblog.com/s/nokogiri
 
 Strings are always stored as UTF-8 internally. Methods that return text
@@ -14,7 +16,12 @@ More Resources
   * [markup_validity](https://github.com/tenderlove/markup_validity)
 
 ## Creating and working with Documents
+[Nokogiri::HTML::Document](http://nokogiri.org/Nokogiri/HTML/Document.html)
+[Nokogiri::HTML::DocumentFragment](http://nokogiri.org/Nokogiri/HTML/DocumentFragment.html)
+[Nokogiri::XML::Document](http://nokogiri.org/Nokogiri/XML/Document.html)
+[Nokogiri::XML::DocumentFragment](http://nokogiri.org/Nokogiri/XML/DocumentFragment.html)
 ``` ruby
+  doc = Nokogiri(string_or_io) # Nokogiri will try to guess what type of document you are attempting to parse
   doc = Nokogiri::HTML(string_or_io) # [, url, encoding, options, &block]
   doc = Nokogiri::XML(string_or_io) # [, url, encoding, options, &block]
     # set options with block {|config| config.noblanks.noent.noerror.strict }
@@ -300,7 +307,7 @@ More Resources
 
 ```
 
-## Working with a Nokogiri::XML::NodeSet
+## Working with a [Nokogiri::XML::NodeSet](http://nokogiri.org/Nokogiri/XML/NodeSet.html)
 ``` ruby
   nodes = Nokogiri::XML::NodeSet.new(document, list=[])
   
@@ -439,6 +446,9 @@ More Resources
 
 
 ## XSD Validation
+[XSD](http://nokogiri.org/XSD.html)
+[XSD::XMLParser](http://nokogiri.org/XSD/XMLParser.html)
+[XSD::XMLParser::Nokogiri](http://nokogiri.org/XSD/XMLParser/Nokogiri.html)
 ``` ruby
   xsd = Nokogiri::XML::Schema(string_or_io_to_schema_file)
   doc = Nokogiri::XML(File.read(PO_XML_FILE))
@@ -479,6 +489,12 @@ More Resources
 ```
 
 ## CSS Parsing
+[Nokogiri::CSS](http://nokogiri.org/Nokogiri/CSS.html)
+[Nokogiri::CSS::Node](http://nokogiri.org/Nokogiri/CSS/Node.html)
+[Nokogiri::CSS::Parser](http://nokogiri.org/Nokogiri/CSS/Parser.html)
+[Nokogiri::CSS::SyntaxError](http://nokogiri.org/Nokogiri/CSS/SyntaxError.html)
+[Nokogiri::CSS::Tokenizer](http://nokogiri.org/Nokogiri/CSS/Tokenizer.html)
+[Nokogiri::CSS::Tokenizer::ScanError](http://nokogiri.org/Nokogiri/CSS/Tokenizer/ScanError.html)
 ``` ruby
   # http://nokogiri.org/Nokogiri/CSS.html
   Nokogiri::CSS.parse('selector') # => returns an AST
@@ -499,6 +515,8 @@ More Resources
 
 
 ## XSLT Transformation
+[Nokogiri::XSLT](http://nokogiri.org/Nokogiri/XSLT.html)
+[Nokogiri::XSLT::Stylesheet](http://nokogiri.org/Nokogiri/XSLT/Stylesheet.html)
 ``` ruby
   doc   = Nokogiri::XML(File.read('some_file.xml'))
   xslt  = Nokogiri::XSLT(File.read('some_transformer.xslt'))
