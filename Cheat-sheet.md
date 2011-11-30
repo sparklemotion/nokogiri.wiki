@@ -377,7 +377,7 @@ More Resources
   nodes.inspect
 ```
 
-## Reader parsers
+## [Reader](http://nokogiri.org/Nokogiri/XML/Reader.html) parsers
 ``` ruby
   reader = Nokogiri::XML::Reader(string_or_io)
     # attrs
