@@ -1,11 +1,11 @@
-h2. DOM Navigation
+## DOM Navigation
 
 *Problem*: Finding the previous, nearest Element of a certain type.
 
 *Solution*: Using a recursive method to parse all elements regardless of being a sibling or a child of another sibling.
 
-<pre>
-<code>require 'rubygems'
+``` ruby
+require 'rubygems'
 require 'nokogiri'
 
 parent = Nokogiri::HTML.parse(<YOUR HTML GOES HERE>).css('body').first
@@ -40,14 +40,13 @@ end
 previous_element_h1 = search_for_previous_element(@start_here,"h1")
 
 puts previous_element_h1
-</code>
-</pre>
+```
 
-h2. Automatic HTML Document Hierarchy
+## Automatic HTML Document Hierarchy
 
 *Problem*: Given an HTML document like this...
 
-<pre><code>
+``` html
   <p>Not sure how to start your day? Let us help!</p>
 
   <h1>1.0 Getting Started</h1>
@@ -64,11 +63,11 @@ h2. Automatic HTML Document Hierarchy
 
   <h1>2.0 Eating Breakfast</h1>
   <p>And so on, and so on...</p>
-</code></pre>
+```
 
-...wrap the content of each 'section' in @<div class='section'>...</div>@ for hierarchical styling (e.g. with CSS such as @div.section { margin-left:1em}@). The end result looks like this:
+...wrap the content of each 'section' in `<div class='section'>...</div>` for hierarchical styling (e.g. with CSS such as `div.section { margin-left:1em}`). The end result looks like this:
 
-<pre><code>
+``` html
   <p>Not sure how to start your day? Let us help!</p>
 
   <h1>1.0 Getting Started</h1>
@@ -95,11 +94,11 @@ h2. Automatic HTML Document Hierarchy
   <div class='section'>
     <p>And so on, and so on...</p>
   </div>
-</code></pre>
+```
 
 *Solution*: Use a stack while walking through the top level of the document, creating and inserting nodes as appropriate.
 
-<pre><code>
+``` ruby
   # Assuming doc is a Nokogiri::HTML::Document
   if body = doc.css_at('body') then
     stack = []
@@ -118,8 +117,8 @@ h2. Automatic HTML Document Hierarchy
       end
     end
   end
-</code></pre>
+```
 
-h2. Other Examples
+## Other Examples
 
-Articles tagged "Nokogiri":http://stackoverflow.com/questions/tagged/nokogiri on stackoverflow.com are another good resource for Nokogiri examples. 
+Articles tagged [Nokogiri](http://stackoverflow.com/questions/tagged/nokogiri) on stackoverflow.com are another good resource for Nokogiri examples. 
