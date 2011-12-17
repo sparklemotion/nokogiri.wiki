@@ -16,6 +16,7 @@ More Resources
   * [markup_validity](https://github.com/tenderlove/markup_validity)
   * [XPath cheat sheet](http://cheat.errtheblog.com/s/xpath/)
   * [CSS selector cheat sheet](http://cheat.errtheblog.com/s/css_selectors/)
+  * [XPath Reference](http://www.w3.org/TR/xpath/#location-paths)
 
 ## Creating and working with Documents
 [Nokogiri::HTML::Document](http://nokogiri.org/Nokogiri/HTML/Document.html)
