@@ -386,6 +386,7 @@ More Resources
 ```
 
 ## [Reader](http://nokogiri.org/Nokogiri/XML/Reader.html) parsers
+Reader parsers can be used to parse very large XML documents quickly without the need to load the entire document into memory or write a SAX document parser. The reader mades each node in the XML document available exactly once, only moving forward, like a cursor.
 ``` ruby
   reader = Nokogiri::XML::Reader(string_or_io)
     # attrs
@@ -393,63 +394,60 @@ More Resources
     # .errors
     # .source
 
-  reader.each {|node| # node and reader are the same class 
+  # Reading
+  reader.each {|node|  } # node and reader are the same object. shortcut for while(node = self.read) yield(node); end;
+  reader.read # Move the Reader forward through the XML document.
 
-    node.name
-    node.local_name
+  node.name
+  node.local_name
 
-    # Attributes
-    node.attribute('src')
-    node.attribute_at(1)
-    node.attribute_count
-    node.attribute_nodes
-    node.attributes
-    node.attributes?
+  # Attributes
+  node.attribute('src')
+  node.attribute_at(1)
+  node.attribute_count
+  node.attribute_nodes
+  node.attributes
+  node.attributes?
 
-    # Content
-    node.empty_element?
-    node.self_closing?
-    node.value # Get the text value of the node if present. Returns a utf-8 encoded string.
-    node.value? # Does this node have a text value?
-    node.inner_xml
-    node.outer_xml
+  # Content
+  node.empty_element?
+  node.self_closing?
+  node.value # Get the text value of the node if present. Returns a utf-8 encoded string.
+  node.value? # Does this node have a text value?
+  node.inner_xml
+  node.outer_xml
 
-    node.base_uri # Get the xml:base of the node
-    node.default? # Was an attribute generated from the default value in the DTD or schema?
-    node.depth
+  node.base_uri # Get the xml:base of the node
+  node.default? # Was an attribute generated from the default value in the DTD or schema?
+  node.depth
 
-    # Traversing
-    node.each
-    node.read
-
-    # Namespaces and the rest
-    node.namespace_uri # Get the URI defining the namespace associated with the node
-    node.namespaces # Get a hash of namespaces for this Node
-    node.prefix # Get the shorthand reference to the namespace associated with the node.
-    node.xml_version # Get the XML version of the document being read
-    node.lang # Get the xml:lang scope within which the node resides.
-    node.node_type
-      # one of 
-      # TYPE_ATTRIBUTE
-      # TYPE_CDATA
-      # TYPE_COMMENT
-      # TYPE_DOCUMENT
-      # TYPE_DOCUMENT_FRAGMENT
-      # TYPE_DOCUMENT_TYPE
-      # TYPE_ELEMENT
-      # TYPE_END_ELEMENT
-      # TYPE_END_ENTITY
-      # TYPE_ENTITY
-      # TYPE_ENTITY_REFERENCE
-      # TYPE_NONE
-      # TYPE_NOTATION
-      # TYPE_PROCESSING_INSTRUCTION
-      # TYPE_SIGNIFICANT_WHITESPACE
-      # TYPE_TEXT
-      # TYPE_WHITESPACE
-      # TYPE_XML_DECLARATION
-    node.state # Get the state of the reader
-  }
+  # Namespaces and the rest
+  node.namespace_uri # Get the URI defining the namespace associated with the node
+  node.namespaces # Get a hash of namespaces for this Node
+  node.prefix # Get the shorthand reference to the namespace associated with the node.
+  node.xml_version # Get the XML version of the document being read
+  node.lang # Get the xml:lang scope within which the node resides.
+  node.node_type
+    # one of 
+    # TYPE_ATTRIBUTE
+    # TYPE_CDATA
+    # TYPE_COMMENT
+    # TYPE_DOCUMENT
+    # TYPE_DOCUMENT_FRAGMENT
+    # TYPE_DOCUMENT_TYPE
+    # TYPE_ELEMENT
+    # TYPE_END_ELEMENT
+    # TYPE_END_ENTITY
+    # TYPE_ENTITY
+    # TYPE_ENTITY_REFERENCE
+    # TYPE_NONE
+    # TYPE_NOTATION
+    # TYPE_PROCESSING_INSTRUCTION
+    # TYPE_SIGNIFICANT_WHITESPACE
+    # TYPE_TEXT
+    # TYPE_WHITESPACE
+    # TYPE_XML_DECLARATION
+  node.state # Get the state of the reader
 ```
 
 ## XSD Validation
