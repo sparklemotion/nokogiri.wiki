@@ -14,6 +14,8 @@ More Resources
   * [elementor](https://github.com/nakajima/elementor)
   * [mechanize](http://mechanize.rubyforge.org/)
   * [markup_validity](https://github.com/tenderlove/markup_validity)
+  * [XPath cheat sheet](http://cheat.errtheblog.com/s/xpath/)
+  * [CSS selector cheat sheet](http://cheat.errtheblog.com/s/css_selectors/)
 
 ## Creating and working with Documents
 [Nokogiri::HTML::Document](http://nokogiri.org/Nokogiri/HTML/Document.html)
