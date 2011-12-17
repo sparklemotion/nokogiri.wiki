@@ -117,7 +117,7 @@ More Resources
     # can use .content= or .value= to modify
   node.attribute_nodes # returns a list containing the Node attributes.
   node.attribute_with_ns('src', 'namespace') # Get the attribute node with name and namespace
-  node.attributes # Returns a hash containing the node’s attributes. The key is the attribute name without any namespace, the value is a Nokogiri::XML::Attr representing the attribute. If you need to distinguish attributes with the same name, with different namespaces use #attribute_nodes instead.
+  node.attributes # Returns a hash containing the node's attributes. The key is the attribute name without any namespace, the value is a Nokogiri::XML::Attr representing the attribute. If you need to distinguish attributes with the same name, with different namespaces use #attribute_nodes instead.
   
   
   
@@ -183,7 +183,7 @@ More Resources
   node.at_xpath(*paths) # like xpath(*paths).first
   node.css(*rules) # search for CSS rules
   node.at_css(*rules) # like css(*rules).first
-  node > selector # Search this node’s immediate children using CSS selector
+  node > selector # Search this node's immediate children using CSS selector
   
   
   # Searching above
@@ -202,8 +202,8 @@ More Resources
   node.add_namespace(prefix, href) # alias of node.add_namespace_definition
     # Adds a namespace definition with prefix using href value. The result is as
     # if parsed XML for this node had included an attribute
-    # ‘xmlns:prefix=value’. A default namespace for this node (“xmlns=”) can be
-    # added by passing ‘nil’ for prefix. Namespaces added this way will not show
+    # ‘xmlns:prefix=value'. A default namespace for this node (“xmlns=”) can be
+    # added by passing ‘nil' for prefix. Namespaces added this way will not show
     # up in #attributes, but they will be included as an xmlns attribute when
     # the node is serialized to XML.
   node.default_namespace=(url)
@@ -307,7 +307,7 @@ More Resources
   # Other:
   node.description # Fetch the Nokogiri::HTML::ElementDescription for this node. Returns nil on XML documents and on unknown tags.
     # e.g. if node is an <img> tag: Nokogiri::HTML::ElementDescription['img']  Nokogiri::HTML::ElementDescription: img embedded image >
-  node.decorate! # Decorate this node with the decorators set up in this node’s Document. Used internally to provide Slop support and Hpricot compatibility via Nokogiri::Hpricot
+  node.decorate! # Decorate this node with the decorators set up in this node's Document. Used internally to provide Slop support and Hpricot compatibility via Nokogiri::Hpricot
   node.do_xinclude # options as a block or hash
     # Do xinclude substitution on the subtree below node. If given a block, a
     # Nokogiri::XML::ParseOptions object initialized from +options+, will be
@@ -370,7 +370,7 @@ More Resources
   nodes.at_xpath(*paths)
   nodes.css(*rules)
   nodes.at_css(*rules)
-  nodes > selector # Search this NodeSet’s nodes’ immediate children using CSS selector selector
+  nodes > selector # Search this NodeSet's nodes' immediate children using CSS selector selector
   
   # Writing out
   nodes.to_a # alias nodes.to_ary # Return this list as an Array
