@@ -1,4 +1,4 @@
-A digest of most of the methods documented at [nokogiri.org](http://nokogiri.org/)
+A digest of most of the methods documented at [nokogiri.org](http://nokogiri.org/). rubyforge.org  hosts an [alternate source for the API docs](http://nokogiri.rubyforge.org/nokogiri/Nokogiri.html), which may be easier to read.
 
 Topics not covered: [RelaxNG validation](http://nokogiri.org/Nokogiri/XML/RelaxNG.html), [Slop](http://nokogiri.org/Nokogiri/Decorators/Slop.html), [SAX Parsing](http://nokogiri.org/Nokogiri/XML/SAX.html), or [Builder](http://nokogiri.org/Nokogiri/XML/Builder.html)
 See also: http://cheat.errtheblog.com/s/nokogiri
@@ -27,22 +27,28 @@ More Resources
     # set options with block {|config| config.noblanks.noent.noerror.strict }
     # OR with a bitmask {|config| config.options = Nokogiri::XML::NOBLANKS | Nokogiri::XML::NOENT}
     # http://nokogiri.org/Nokogiri/XML/ParseOptions.html
-  
+  # doc = Nokogiri.parse(...)
+  # doc = Nokogiri::XML.parse(...) #shortcut to Nokogiri::XML::Document.parse
+  # doc = Nokogiri::HTML.parse(...) #shortcut to Nokogiri::HTML::Document.parse
+
   nodeset = Nokogiri::XML.fragment(string)
   nodeset = Nokogiri::HTML.fragment(string, encoding = nil)
   
-  
-  Nokogiri::Xml.parse #shortcut to Document.parse
-  Nokogiri::HTML.parse #shortcut to Document.parse
-  
   nc = Nokogiri::HTML::NamedCharacters # a Nokogiri::HTML::EntityLookup
-  nc[key] # like nc.get(key).try(:value)
+  nc[key] # like nc.get(key).try(:value) # e.g. nc['gt'] (62) or nc['rsquo'] (8217)
+  nc.get(key) # returns an Nokogiri::HTML::EntityDescription
+    # e.g. nc.get('rsquo') #=>  #<struct Nokogiri::HTML::EntityDescription value=8217, name="rsquo", description="right single quotation mark, U+2019 ISOnum">
   
+  # Adding a Processing Instruction (like <?xml-stylesheet?>)
   # Nokogiri::XML::ProcessingInstruction http://nokogiri.org/tutorials/modifying_an_html_xml_document.html
+  pi = Nokogiri::XML::ProcessingInstruction.new(doc, "xml-stylesheet",'type="text/xsl" href="foo.xsl"')
+  doc.root.add_previous_sibling(pi)
   
+  # document namespaces
   doc.collect_namespaces
   doc.remove_namespaces!
   doc.namespaces
+  
   # shortcuts for creating new nodes
   doc.create_cdata(string, &block)
   doc.create_comment(string, &block)
@@ -184,7 +190,13 @@ More Resources
   node.ancestors # list of ancestor nodes
   node.ancestors(selector) # ancestors must match selector
   
-  
+    
+  # Where am I?
+  node.path # Returns the path associated with this Node
+  node.css_path # Get the path to this node as a CSS expression
+  node.matches?(selector) # does this node match selector?
+  node.line # line number from input
+  node.pointer_id # internal pointer number
   
   # Namespaces
   node.add_namespace(prefix, href) # alias of node.add_namespace_definition
@@ -277,13 +289,6 @@ More Resources
   # includes PP (prettyprint), which provides
   node.inspect
   node.pretty_print(pp) # essentially protected
-  
-  # Where am I?
-  node.path # Returns the path associated with this Node
-  node.css_path # Get the path to this node as a CSS expression
-  node.matches?(selector) # does this node match selector?
-  node.line # line number from input
-  node.pointer_id # internal pointer number
 
   # Utility
   node.encode_special_chars(str) # Encode any special characters in str
@@ -293,13 +298,16 @@ More Resources
     # *this* node.  Returns a XML::NodeSet containing the nodes parsed from
     # +string_or_io+.
   
-  # I'm not sure what these do, honestly
+  # External subsets, like DTD declarations
   node.create_external_subset(name, external_id, system_id)
   node.create_internal_subset(name, external_id, system_id)
   node.external_subset
   node.internal_subset
-  node.decorate! # Decorate this node with the decorators set up in this node’s Document
+  
+  # Other:
   node.description # Fetch the Nokogiri::HTML::ElementDescription for this node. Returns nil on XML documents and on unknown tags.
+    # e.g. if node is an <img> tag: Nokogiri::HTML::ElementDescription['img']  Nokogiri::HTML::ElementDescription: img embedded image >
+  node.decorate! # Decorate this node with the decorators set up in this node’s Document
   node.do_xinclude # options as a block or hash
     # Do xinclude substitution on the subtree below node. If given a block, a
     # Nokogiri::XML::ParseOptions object initialized from +options+, will be
@@ -443,7 +451,6 @@ More Resources
     node.state # Get the state of the reader
   }
 ```
-
 
 ## XSD Validation
 [XSD](http://nokogiri.org/XSD.html)
