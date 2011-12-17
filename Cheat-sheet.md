@@ -307,7 +307,7 @@ More Resources
   # Other:
   node.description # Fetch the Nokogiri::HTML::ElementDescription for this node. Returns nil on XML documents and on unknown tags.
     # e.g. if node is an <img> tag: Nokogiri::HTML::ElementDescription['img']  Nokogiri::HTML::ElementDescription: img embedded image >
-  node.decorate! # Decorate this node with the decorators set up in this node’s Document
+  node.decorate! # Decorate this node with the decorators set up in this node’s Document. Used internally to provide Slop support and Hpricot compatibility via Nokogiri::Hpricot
   node.do_xinclude # options as a block or hash
     # Do xinclude substitution on the subtree below node. If given a block, a
     # Nokogiri::XML::ParseOptions object initialized from +options+, will be
