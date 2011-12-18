@@ -16,7 +16,7 @@ More Resources
   * [markup_validity](https://github.com/tenderlove/markup_validity)
   * [XPath cheat sheet](http://cheat.errtheblog.com/s/xpath/)
   * [CSS selector cheat sheet](http://cheat.errtheblog.com/s/css_selectors/)
-  * [XPath Reference](http://www.w3.org/TR/xpath/#location-paths)
+  * [XPath Reference](http://www.w3.org/TR/xpath/#path-abbrev)
 
 ## Creating and working with Documents
 [Nokogiri::HTML::Document](http://nokogiri.org/Nokogiri/HTML/Document.html)
@@ -389,7 +389,7 @@ More Resources
 ```
 
 ## [Reader](http://nokogiri.org/Nokogiri/XML/Reader.html) parsers
-Reader parsers can be used to parse very large XML documents quickly without the need to load the entire document into memory or write a SAX document parser. The reader mades each node in the XML document available exactly once, only moving forward, like a cursor.
+Reader parsers can be used to parse very large XML documents quickly without the need to load the entire document into memory or write a SAX document parser. The reader makes each node in the XML document available exactly once, only moving forward, like a cursor.
 ``` ruby
   reader = Nokogiri::XML::Reader(string_or_io)
     # attrs
