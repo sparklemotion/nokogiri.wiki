@@ -417,8 +417,8 @@ Reader parsers can be used to parse very large XML documents quickly without the
   node.self_closing?
   node.value # Get the text value of the node if present. Returns a utf-8 encoded string.
   node.value? # Does this node have a text value?
-  node.inner_xml
-  node.outer_xml
+  node.inner_xml # Read the contents of the current node, including child nodes and markup into a utf-8 encoded string. Does NOT advance the reader
+  node.outer_xml # Does NOT advance the reader
 
   node.base_uri # Get the xml:base of the node
   node.default? # Was an attribute generated from the default value in the DTD or schema?
