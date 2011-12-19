@@ -1,6 +1,6 @@
-A digest of most of the methods documented at [nokogiri.org](http://nokogiri.org/). rubyforge.org  hosts an [alternate source for the API docs](http://nokogiri.rubyforge.org/nokogiri/Nokogiri.html), which may be easier to read.
+A digest of most of the methods documented at [nokogiri.org](http://nokogiri.org/). rubyforge.org  hosts an [alternate source for the API docs](http://nokogiri.rubyforge.org/nokogiri/Nokogiri.html), which may be easier to read. Reading [the source](https://github.com/tenderlove/nokogiri) can help, too.
 
-Topics not covered: [RelaxNG validation](http://nokogiri.org/Nokogiri/XML/RelaxNG.html), [Slop](http://nokogiri.org/Nokogiri/Decorators/Slop.html), [SAX Parsing](http://nokogiri.org/Nokogiri/XML/SAX.html), or [Builder](http://nokogiri.org/Nokogiri/XML/Builder.html)
+Topics not covered: [RelaxNG validation](http://nokogiri.org/Nokogiri/XML/RelaxNG.html) or [Builder](http://nokogiri.org/Nokogiri/XML/Builder.html)
 See also: http://cheat.errtheblog.com/s/nokogiri
 
 Strings are always stored as UTF-8 internally. Methods that return text
@@ -531,4 +531,102 @@ Reader parsers can be used to parse very large XML documents quickly without the
   puts xslt.transform(doc) # [, xslt_parameters]
   #   xslt.serialize(doc) # to am xml string
   #   xslt.apply_to(doc, params=[]) # equivalent to xslt.serialize(xslt.transform(doc, params))
+```
+
+## [SAX](http://nokogiri.org/Nokogiri/XML/SAX.html) Parsing
+Event-driving XML parsing appropriate for reading very large XML files without reading the entire document into memory. [The best documentation is in this file.](https://github.com/tenderlove/nokogiri/blob/master/lib/nokogiri/xml/sax/document.rb)
+``` ruby
+# Document template
+# When you subclass Nokogiri::XML::SAX::Document, define any or all of these 
+# methods to get their notifications:
+class MyDocument < Nokogiri::XML::SAX::Document
+  def xmldecl(version, encoding, standalone)
+  end
+  def start_document
+  end
+  def end_document
+  end
+  def start_element(name, attrs = [])
+  end
+  def end_element(name)
+  end
+  def start_element_namespace(name, attrs = [], prefix = nil, uri = nil, ns = [])
+  end
+  def end_element_namespace(name, prefix = nil, uri = nil)
+  end
+  def characters(string)
+  end
+  def comment(string)
+  end
+  def warning(string)
+  end
+  def error(string)
+  end
+  def cdata_block(string)
+  end
+end
+
+# Standard Parser
+parser = Nokogiri::XML::SAX::Parser.new(MyDocument.new) # [, encoding = 'UTF-8]
+# A block can be passed to the parse methods to get the ParserContext before parsing, but you probably don't need that
+parser.parse(string_or_io)
+parser.parse_io(io) # [, encoding = "ASCII"]
+parser.parse_file(filename)
+parser.parse_memory(string)
+
+# If you want HTML correction features, instantiate this parser instead
+parser = Nokogiri::HTML::SAX::Parser.new(MyDoc.new)
+```
+
+(If you're a weirdo,) You can stream the XML manually using [Nokogiri::SAX::PushParser](http://nokogiri.org/Nokogiri/XML/SAX/Parser.html)
+The best documentation is [this file](https://github.com/tenderlove/nokogiri/blob/master/lib/nokogiri/xml/sax/push_parser.rb).
+
+## [Slop](http://nokogiri.org/Nokogiri/Decorators/Slop.html) decorator (Don’t use this)
+The ::Slop decorator implements method_missing such that methods may be used instead of CSS or XPath. 
+See the bottom of [this page](http://nokogiri.org/tutorials/searching_a_xml_html_document.html)
+[Nokogiri.Slop](http://nokogiri.org/Nokogiri.html#method-c-Slop)
+[Nokogiri::XML::Document#slop!](http://nokogiri.org/Nokogiri/XML/Document.html#method-i-slop-21)
+[Nokogiri::Decorators::Slop](http://nokogiri.org/Nokogiri/Decorators/Slop.html)
+
+``` ruby
+doc = Nokogiri::Slop(string_or_io)
+doc = Nokogiri(string_or_io).slop!
+doc = Nokogiri::HTML(string_or_io).slop!
+doc = Nokogiri::XML(string_or_io).slop!
+
+doc = Nokogiri::Slop(<<-eohtml)
+  <html>
+    <body>
+      <p>first</p>
+      <p>second</p>
+    </body>
+  </html>
+eohtml
+assert_equal('second', doc.html.body.p[1].text)
+
+
+doc = Nokogiri::Slop <<-EOXML
+<employees>
+  <employee status="active">
+    <fullname>Dean Martin</fullname>
+  </employee>
+  <employee status="inactive">
+    <fullname>Jerry Lewis</fullname>
+  </employee>
+</employees>
+EOXML
+
+# navigate!
+doc.employees.employee.last.fullname.content # => "Jerry Lewis"
+
+# access node attributes!
+doc.employees.employee.first["status"] # => "active"
+
+# use some xpath!
+doc.employees.employee("[@status='active']").fullname.content # => "Dean Martin"
+doc.employees.employee(:xpath => "@status='active'").fullname.content # => "Dean Martin"
+
+# use some css!
+doc.employees.employee("[status='active']").fullname.content # => "Dean Martin"
+doc.employees.employee(:css => "[status='active']").fullname.content # => "Dean Martin"
 ```
