@@ -28,14 +28,14 @@ More Resources
   doc = Nokogiri::HTML(string_or_io) # [, url, encoding, options, &block]
   doc = Nokogiri::XML(string_or_io) # [, url, encoding, options, &block]
     # set options with block {|config| config.noblanks.noent.noerror.strict }
-    # OR with a bitmask {|config| config.options = Nokogiri::XML::NOBLANKS | Nokogiri::XML::NOENT}
+    # OR with a bitmask {|config| config.options = Nokogiri::XML::ParseOptions::NOBLANKS | Nokogiri::XML::ParseOptions::NOENT}
     # http://nokogiri.org/Nokogiri/XML/ParseOptions.html
   # doc = Nokogiri.parse(...)
   # doc = Nokogiri::XML.parse(...) #shortcut to Nokogiri::XML::Document.parse
   # doc = Nokogiri::HTML.parse(...) #shortcut to Nokogiri::HTML::Document.parse
 
-  nodeset = Nokogiri::XML.fragment(string)
-  nodeset = Nokogiri::HTML.fragment(string, encoding = nil)
+  fragment = Nokogiri::XML.fragment(string)
+  fragment = Nokogiri::HTML.fragment(string, encoding = nil)
   
   nc = Nokogiri::HTML::NamedCharacters # a Nokogiri::HTML::EntityLookup
   nc[key] # like nc.get(key).try(:value) # e.g. nc['gt'] (62) or nc['rsquo'] (8217)
@@ -56,6 +56,11 @@ More Resources
   doc.create_cdata(string, &block)
   doc.create_comment(string, &block)
   doc.create_element(name, *args, &block) # Create an element with name, and optionally setting the content and attributes.
+      doc.create_element "div" # <div></div>
+      doc.create_element "div", :class => "container" # <div class='container'></div>
+      doc.create_element "div", "contents" # <div>contents</div>
+      doc.create_element "div", "contents", :class => "container" # <div class='container'>contents</div>
+      doc.create_element "div" { |node| node['class'] = "container" } # <div class='container'></div>
   doc.create_entity
   doc.create_text_node(string, &block)
   
