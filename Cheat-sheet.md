@@ -33,7 +33,10 @@ More Resources
   # doc = Nokogiri.parse(...)
   # doc = Nokogiri::XML.parse(...) #shortcut to Nokogiri::XML::Document.parse
   # doc = Nokogiri::HTML.parse(...) #shortcut to Nokogiri::HTML::Document.parse
-
+  
+  # Generally speaking, unless you expect to have a DOCTYPE and a single root node, 
+  # you don’t have a document, you have a fragment. For HTML, another rule of thumb 
+  # is that documents have html and body tags, and fragments usually do not.
   fragment = Nokogiri::XML.fragment(string)
   fragment = Nokogiri::HTML.fragment(string, encoding = nil)
   
