@@ -98,6 +98,12 @@ h3. XSLT.register method
 
 Pure Java version doesn't support XSLT.register method. This method is used for mapping namespace and Ruby object so that XSLT extension function works as intended. XST extension function processing by Java API is very different from libxml2. Java API needs specific rules; besides, we need to be careful to choose tools for XML processing. In some combination of processors, the feature works but doesn't for other combination. If you are interested in details, go to my blog, http://yokolet.blogspot.com/2010/10/pure-java-nokogiri-xslt-extension.html. You'll learn why this feature is dropped from pure Java version further.
 
+h2. Tips
+
+h3. I got NoMethodError: org/jruby/RubyStringIO.java:519:in `path'
+
+This JRuby bug was fixed in 1.6.7 and later. If you are using older version of JRuby, the patch https://github.com/tenderlove/nokogiri/issues/607 will help you.
+
 h2. Get Involved: how to build
 
 If you want to help pure Java Nokogiri,  you need to build it after cloning the source. As of 1.5.0.beta.4, building pure Java Nokogiri got much easier. See "http://groups.google.com/group/nokogiri-talk/browse_thread/thread/8f58feca3b25fcdc":http://groups.google.com/group/nokogiri-talk/browse_thread/thread/8f58feca3b25fcdc for details.
