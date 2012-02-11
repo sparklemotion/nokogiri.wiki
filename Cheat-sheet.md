@@ -1,4 +1,4 @@
-A digest of most of the methods documented at [nokogiri.org](http://nokogiri.org/). rubyforge.org  hosts an [alternate source for the API docs](http://nokogiri.rubyforge.org/nokogiri/Nokogiri.html), which may be easier to read. Reading [the source](https://github.com/tenderlove/nokogiri) can help, too.
+A digest of most of the methods documented at [nokogiri.org](http://nokogiri.org/). Reading [the source](https://github.com/tenderlove/nokogiri) can help, too.
 
 Topics not covered: [RelaxNG validation](http://nokogiri.org/Nokogiri/XML/RelaxNG.html) or [Builder](http://nokogiri.org/Nokogiri/XML/Builder.html)
 See also: http://cheat.errtheblog.com/s/nokogiri
