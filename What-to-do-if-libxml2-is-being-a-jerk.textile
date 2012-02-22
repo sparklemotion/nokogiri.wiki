@@ -25,4 +25,4 @@ If you're having install issues on OSX with libxml2,
   @bundle config build.nokogiri --with-xml2-include=/opt/local/include/libxml2 --with-xml2-lib=/opt/local/lib --with-xslt-dir=/opt/local@
 ** Using source,
   @bundle config build.nokogiri --with-xml2-include=/usr/local/include/libxml2 --with-xml2-lib=/usr/local/lib --with-xslt-dir=/usr/local@
-** If you're using homebrew you don't need to modify bundler's build settings
+** If you're using homebrew you don't need to modify bundler's build settings, though you might want to specify nokogiri explicitly in the Gemfile and move it to the very top of your Gemfile
