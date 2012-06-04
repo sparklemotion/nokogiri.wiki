@@ -37,18 +37,12 @@ More Resources
   # Generally speaking, unless you expect to have a DOCTYPE and a single root node, 
   # you don’t have a document, you have a fragment. For HTML, another rule of thumb 
   # is that documents have html and body tags, and fragments usually do not.
+  #
+  # A fragment is a regular Node, not a Document. If you need to call methods
+  # that are only available on Document, like +create_element+, call 
+  # `fragment.document.create_element`.
   fragment = Nokogiri::XML.fragment(string)
   fragment = Nokogiri::HTML.fragment(string, encoding = nil)
-  
-  nc = Nokogiri::HTML::NamedCharacters # a Nokogiri::HTML::EntityLookup
-  nc[key] # like nc.get(key).try(:value) # e.g. nc['gt'] (62) or nc['rsquo'] (8217)
-  nc.get(key) # returns an Nokogiri::HTML::EntityDescription
-    # e.g. nc.get('rsquo') #=>  #<struct Nokogiri::HTML::EntityDescription value=8217, name="rsquo", description="right single quotation mark, U+2019 ISOnum">
-  
-  # Adding a Processing Instruction (like <?xml-stylesheet?>)
-  # Nokogiri::XML::ProcessingInstruction http://nokogiri.org/tutorials/modifying_an_html_xml_document.html
-  pi = Nokogiri::XML::ProcessingInstruction.new(doc, "xml-stylesheet",'type="text/xsl" href="foo.xsl"')
-  doc.root.add_previous_sibling(pi)
   
   # document namespaces
   doc.collect_namespaces
@@ -395,6 +389,20 @@ More Resources
   nodes.dup # Duplicate this node set
   nodes.inspect
 ```
+
+## Miscellany
+``` ruby
+  nc = Nokogiri::HTML::NamedCharacters # a Nokogiri::HTML::EntityLookup
+  nc[key] # like nc.get(key).try(:value) # e.g. nc['gt'] (62) or nc['rsquo'] (8217)
+  nc.get(key) # returns an Nokogiri::HTML::EntityDescription
+    # e.g. nc.get('rsquo') #=>  #<struct Nokogiri::HTML::EntityDescription value=8217, name="rsquo", description="right single quotation mark, U+2019 ISOnum">
+  
+  # Adding a Processing Instruction (like <?xml-stylesheet?>)
+  # Nokogiri::XML::ProcessingInstruction http://nokogiri.org/tutorials/modifying_an_html_xml_document.html
+  pi = Nokogiri::XML::ProcessingInstruction.new(doc, "xml-stylesheet",'type="text/xsl" href="foo.xsl"')
+  doc.root.add_previous_sibling(pi)
+```
+
 
 ## [Reader](http://nokogiri.org/Nokogiri/XML/Reader.html) parsers
 Reader parsers can be used to parse very large XML documents quickly without the need to load the entire document into memory or write a SAX document parser. The reader makes each node in the XML document available exactly once, only moving forward, like a cursor.
