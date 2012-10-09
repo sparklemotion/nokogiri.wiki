@@ -1,4 +1,4 @@
-A digest of most of the methods documented at [nokogiri.org](http://nokogiri.org/). Reading [the source](https://github.com/tenderlove/nokogiri) can help, too.
+A digest of most of the methods documented at [nokogiri.org](http://nokogiri.org/). Reading [the source](https://github.com/sparklemotion/nokogiri) can help, too.
 
 Topics not covered: [RelaxNG validation](http://nokogiri.org/Nokogiri/XML/RelaxNG.html) or [Builder](http://nokogiri.org/Nokogiri/XML/Builder.html)
 See also: http://cheat.errtheblog.com/s/nokogiri
@@ -550,7 +550,7 @@ Reader parsers can be used to parse very large XML documents quickly without the
 ```
 
 ## [SAX](http://nokogiri.org/Nokogiri/XML/SAX.html) Parsing
-Event-driving XML parsing appropriate for reading very large XML files without reading the entire document into memory. [The best documentation is in this file.](https://github.com/tenderlove/nokogiri/blob/master/lib/nokogiri/xml/sax/document.rb)
+Event-driving XML parsing appropriate for reading very large XML files without reading the entire document into memory. [The best documentation is in this file.](https://github.com/sparklemotion/nokogiri/blob/master/lib/nokogiri/xml/sax/document.rb)
 ``` ruby
 # Document template
 # When you subclass Nokogiri::XML::SAX::Document, define any or all of these 
@@ -595,7 +595,7 @@ parser = Nokogiri::HTML::SAX::Parser.new(MyDoc.new)
 ```
 
 (If you're a weirdo,) You can stream the XML manually using [Nokogiri::SAX::PushParser](http://nokogiri.org/Nokogiri/XML/SAX/Parser.html)
-The best documentation is [this file](https://github.com/tenderlove/nokogiri/blob/master/lib/nokogiri/xml/sax/push_parser.rb).
+The best documentation is [this file](https://github.com/sparklemotion/nokogiri/blob/master/lib/nokogiri/xml/sax/push_parser.rb).
 
 ## [Slop](http://nokogiri.org/Nokogiri/Decorators/Slop.html) decorator (Don’t use this)
 The ::Slop decorator implements method_missing such that methods may be used instead of CSS or XPath. 
