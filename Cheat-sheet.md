@@ -52,7 +52,7 @@ More Resources
   # shortcuts for creating new nodes
   doc.create_cdata(string, &block)
   doc.create_comment(string, &block)
-  doc.create_element(name, *args, &block) # Create an element with name, and optionally setting the content and attributes.
+  doc.create_element(name, *args, &block) # Create an element
       doc.create_element "div" # <div></div>
       doc.create_element "div", :class => "container" # <div class='container'></div>
       doc.create_element "div", "contents" # <div>contents</div>
@@ -70,8 +70,7 @@ More Resources
 ## Working with a [Nokogiri::XML::Node](http://nokogiri.org/Nokogiri/XML/Node.html)
 ``` ruby
   node = Nokogiri::XML::Node.new('name', document) # initialize a new node
-  # or shorter: 
-  node = document.create_element('name')
+  node = document.create_element('name') # shortcut
   
   node.document
   
@@ -106,73 +105,79 @@ More Resources
     # XINCLUDE_END: XInclude end type
     # XINCLUDE_START: XInclude start type
   
-  # Attributes, like a hash
-  node['src'] # aliases: node.get_attribute, node.attr. similar to
+  # Attributes, like a hash that maps string keys to string values
+  node['src'] # aliases: node.get_attribute, node.attr.
   node['src'] = 'value' # alias node.set_attribute
   node.key?('src') # alias node.has_attribute?
-  node.keys # array of strings
+  node.keys 
   node.values
   node.delete('src') # alias of node.remove_attribute
   node.each { |attr_name, attr_value| }
-  # include Enumerable, which works on these attribute names and values
+  # Node includes Enumerable, which works on these attribute names and values
   
   # Attribute Nodes
   node.attribute('src') # Get the attribute node with name src
-    # Nokogiri::XML::Attr < Nokogiri::XML::Node
-    # can use .content= or .value= to modify
-  node.attribute_nodes # returns a list containing the Node attributes.
+    # Returns a Nokogiri::XML::Attr, a subclass of Nokogiri::XML::Node
+    # that provides +.content=+ and +.value=+ to modify the attribute value
+  node.attribute_nodes # returns an array of this' the Node attributes as Attr objects.
   node.attribute_with_ns('src', 'namespace') # Get the attribute node with name and namespace
-  node.attributes # Returns a hash containing the node's attributes. The key is the attribute name without any namespace, the value is a Nokogiri::XML::Attr representing the attribute. If you need to distinguish attributes with the same name, with different namespaces use #attribute_nodes instead.
+  node.attributes # Returns a hash containing the node's attributes. 
+    # The key is the attribute name without any namespace, 
+    # the value is a Nokogiri::XML::Attr representing the attribute. 
+    # If you need to distinguish attributes with the same name, but with different namespaces, use #attribute_nodes instead.
   
   
   
   
   # Traversing / Modifying
-  # +node_or_tags+ can be a Nokogiri::XML::Node, a ::DocumentFragment, a ::NodeSet, or a string containing markup.
+  # +node_or_tags+ can be a Node, a DocumentFragment, a NodeSet, or a string containing markup.
   ## Self
-  node.traverse {|node| } # yields self and all children to block _recursively_
+  node.traverse {|node| } # yields all children and self to a block, _recursively_.
   node.remove # alias of node.unlink # Unlink this node from its current context.
   node.replace(node_or_tags)
     # Replace this Node with +node_or_tags+.
-    # Returns the reparented node (if +node_or_tags+ is a Node), or NodeSet (if +node_or_tags+ is a DocumentFragment, NodeSet, or string).
-  node.swap(node_or_tags) # like above, but returns self to support chaining
+    # Returns the reparented node (if +node_or_tags+ is a Node), 
+    #   or returns a NodeSet (if +node_or_tags+ is a DocumentFragment, NodeSet, or string).
+  node.swap(node_or_tags) # like +replace+, but returns self to support chaining
   ## Siblings
   node.next # alias of node.next_sibling # Returns the next sibling node
   node.next=(node_or_tags) # alias of node.add_next_sibling 
     # Inserts node_or_tags after this node (as a sibling).
-    # Returns the reparented node (if node_or_tags is a Node)
-    #   or NodeSet if node_or_tags is a DocumentFragment, NodeSet, or sring
-  node.after(node_or_tags) # just like above method, but returns self to suppport chaining
-  node.next_element # Returns the next Nokogiri::XML::Element type sibling node.
-  node.previous # alias of  node.previous_sibling # Returns the previous sibling node
+    # Returns the reparented node (if +node_or_tags+ is a Node)
+    #   or returns a NodeSet if (if +node_or_tags is a DocumentFragment, NodeSet, or string.)
+  node.after(node_or_tags) # like +next=+, but returns self to suppport chaining
+  node.next_element # Returns the next Nokogiri::XML::Element sibling node.
+  node.previous # alias of node.previous_sibling # Returns the previous sibling node
   node.previous=(node_or_tags) # alias of node.add_previous_sibling ?
     # Inserts node_or_tags before this node (as a sibling).
-    # Returns the reparented node (if node_or_tags is a Node)
-    #   or NodeSet if node_or_tags is a DocumentFragment, NodeSet, or sring
-  node.before(node_or_tags) # just like the above method, but returns self to suppport chaining
-  node.previous_element # Returns the previous Nokogiri::XML::Element type sibling node.
+    # Returns the reparented node (if +node_or_tags+ is a Node)
+    #   or returns a NodeSet (if +node_or_tags+ is a DocumentFragment, NodeSet, or string.)
+  node.before(node_or_tags) # just like +previous=+, but returns self to suppport chaining
+  node.previous_element # Returns the previous Nokogiri::XML::Element sibling node.
   ## Parent
   node.parent
   node.parent=(node)
   ## Children
   node.child # returns a Node
-  node.children # Get the list of children for this node as a NodeSet
+  node.children # Get the list of children of this node as a NodeSet
   node.children=(node_or_tags)
-    # Set the inner html for this Node +node_or_tags+
-    # Returns the reparented node (if +node_or_tags+ is a Node), or NodeSet (if +node_or_tags+ is a DocumentFragment, NodeSet, or string).
-  node.elements # alias: node.element_children # Get the list of children for this node that are elements as a NodeSet.
+    # Set the inner html for this Node
+    # Returns the reparented node (if +node_or_tags+ is a Node), 
+    #   or returns a NodeSet (if +node_or_tags+ is a DocumentFragment, NodeSet, or string).
+  node.elements # alias: node.element_children # Get the list of child Elements of this node as a NodeSet.
   node.add_child(node_or_tags)
     # Add +node_or_tags+ as a child of this Node.
-    # Returns the reparented node (if +node_or_tags+ is a Node), or NodeSet (if +node_or_tags+ is a DocumentFragment, NodeSet, or string).
+    # Returns the reparented node (if +node_or_tags+ is a Node), 
+    #   or returns a NodeSet (if +node_or_tags+ is a DocumentFragment, NodeSet, or string.)
   node << node_or_tags # like above, but returns self to support chaining, e.g. root << child1 << child2
   node.first_element_child # Returns the first child node of this node that is an element.
   node.last_element_child # Returns the last child node of this node that is an element.
   ## Content / Children
-  node.content # aliases node.text node.inner_text node.to_str # 
-  node.content=(string) # Set the Node's content to a Text node containing +string+. The string gets XML escaped, not interpreted as markup.
+  node.content # aliases node.text node.inner_text node.to_str
+  node.content=(string) # Set the Node's content to a Text node containing +string+. The string gets XML escaped, and will not be interpreted as markup.
   node.inner_html # (*args) children.map { |x| x.to_html(*args) }.join
   node.inner_html=(node_or_tags)
-    # Set the inner html for this Node to +node_or_tags+
+    # Sets the inner html of this Node to +node_or_tags+
     # Returns self.
     # Also see related method +children=+
   
@@ -180,26 +185,26 @@ More Resources
   
   
   
-  ## Searching below (see working_with_a_nodest)
-  # see docs for namespace bindings, variable bindings, custom handler class (for custom xpath functions)
+  ## Searching below (see Working with a Nodeset below)
+  # see docs for namespace bindings, variable bindings, and custom xpath functions via a handler class
   node.search(*paths) # alias: node / path # paths can be XPath or CSS
   node.at(*paths) # alias node % path # Search for the first occurrence of path. Returns nil if nothing is found, otherwise a Node. (like search(path, ns).first)
   node.xpath(*paths) # search for XPath queries
   node.at_xpath(*paths) # like xpath(*paths).first
   node.css(*rules) # search for CSS rules
   node.at_css(*rules) # like css(*rules).first
-  node > selector # Search this node's immediate children using CSS selector
+  node > selector # Search this node's immediate children using a CSS selector
   
   
   # Searching above
-  node.ancestors # list of ancestor nodes
-  node.ancestors(selector) # ancestors must match selector
+  node.ancestors # list of ancestor nodes, closest to furthest, as a NodeSet.
+  node.ancestors(selector) # ancestors that match the selector
   
     
   # Where am I?
   node.path # Returns the path associated with this Node
   node.css_path # Get the path to this node as a CSS expression
-  node.matches?(selector) # does this node match selector?
+  node.matches?(selector) # does this node match this selector?
   node.line # line number from input
   node.pointer_id # internal pointer number
   
@@ -291,12 +296,12 @@ More Resources
   node.to_xhtml(options={}) # serializes with :save_with => DEFAULT_XHTML option (libxml2.6 does dump_html)
   node.to_xml(options={}) # serializes with :save_with => DEFAULT_XML option
   node.to_s # document.xml? ? to_xml : to_html
-  # includes PP (prettyprint), which provides
+
   node.inspect
-  node.pretty_print(pp) # essentially protected
+  node.pretty_print(pp) # to enhance pp
 
   # Utility
-  node.encode_special_chars(str) # Encode any special characters in str
+  node.encode_special_chars(str) # Encodes special characters :P
   node.fragment(tags) # Create a DocumentFragment containing tags that is relative to this context node.
   node.parse(string_or_io, options={})
     # Parse +string_or_io+ as a document fragment within the context of
@@ -553,8 +558,10 @@ Reader parsers can be used to parse very large XML documents quickly without the
 Event-driving XML parsing appropriate for reading very large XML files without reading the entire document into memory. [The best documentation is in this file.](https://github.com/sparklemotion/nokogiri/blob/master/lib/nokogiri/xml/sax/document.rb)
 ``` ruby
 # Document template
-# When you subclass Nokogiri::XML::SAX::Document, define any or all of these 
-# methods to get their notifications:
+# Define any or all of these methods to get their notifications:
+# Your document doesn't have to subclass Nokogiri::XML::SAX::Document, 
+# doing so just saves you from having to define all the sax methods, 
+# rather than the few you need.
 class MyDocument < Nokogiri::XML::SAX::Document
   def xmldecl(version, encoding, standalone)
   end
@@ -594,7 +601,7 @@ parser.parse_memory(string)
 parser = Nokogiri::HTML::SAX::Parser.new(MyDoc.new)
 ```
 
-(If you're a weirdo,) You can stream the XML manually using [Nokogiri::SAX::PushParser](http://nokogiri.org/Nokogiri/XML/SAX/Parser.html)
+(If you're a weirdo,) You can stream the XML manually using [Nokogiri::SAX::PushParser](http://nokogiri.org/Nokogiri/XML/SAX/PushParser.html)
 The best documentation is [this file](https://github.com/sparklemotion/nokogiri/blob/master/lib/nokogiri/xml/sax/push_parser.rb).
 
 ## [Slop](http://nokogiri.org/Nokogiri/Decorators/Slop.html) decorator (Don’t use this)
