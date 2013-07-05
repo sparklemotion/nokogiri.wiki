@@ -14,7 +14,7 @@ parent = Nokogiri::HTML.parse(<YOUR HTML GOES HERE>).css('body').first
 @start_here = parent.at('div.block#foo')
 
 # Search for previous element of kind "_style" starting from _start_element
-def search_for_previous_element(_start_element, _style)
+def search_for _previous_element(_start_element, _style)
   unless _start_element.nil?
     # have we already found what we're looking for?
     if _start_element.name == _style
