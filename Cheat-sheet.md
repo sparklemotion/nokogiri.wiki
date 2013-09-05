@@ -14,15 +14,13 @@ More Resources
   * [elementor](https://github.com/nakajima/elementor)
   * [mechanize](http://mechanize.rubyforge.org/)
   * [markup_validity](https://github.com/tenderlove/markup_validity)
-  * [XPath cheat sheet](http://cheat.errtheblog.com/s/xpath/)
-  * [CSS selector cheat sheet](http://cheat.errtheblog.com/s/css_selectors/)
   * [XPath Reference](http://www.w3.org/TR/xpath/#path-abbrev)
+  * [XPath Reference 2](http://msdn.microsoft.com/en-us/library/ms256122.aspx)
+  * [CSS Selector Reference](http://msdn.microsoft.com/en-us/library/ie/hh772056(v=vs.85\).aspx)
 
 ## Creating and working with Documents
 [Nokogiri::HTML::Document](http://nokogiri.org/Nokogiri/HTML/Document.html)
-[Nokogiri::HTML::DocumentFragment](http://nokogiri.org/Nokogiri/HTML/DocumentFragment.html)
 [Nokogiri::XML::Document](http://nokogiri.org/Nokogiri/XML/Document.html)
-[Nokogiri::XML::DocumentFragment](http://nokogiri.org/Nokogiri/XML/DocumentFragment.html)
 ``` ruby
   doc = Nokogiri(string_or_io) # Nokogiri will try to guess what type of document you are attempting to parse
   doc = Nokogiri::HTML(string_or_io) # [, url, encoding, options, &block]
@@ -33,17 +31,7 @@ More Resources
   # doc = Nokogiri.parse(...)
   # doc = Nokogiri::XML.parse(...) #shortcut to Nokogiri::XML::Document.parse
   # doc = Nokogiri::HTML.parse(...) #shortcut to Nokogiri::HTML::Document.parse
-  
-  # Generally speaking, unless you expect to have a DOCTYPE and a single root node, 
-  # you don’t have a document, you have a fragment. For HTML, another rule of thumb 
-  # is that documents have html and body tags, and fragments usually do not.
-  #
-  # A fragment is a regular Node, not a Document. If you need to call methods
-  # that are only available on Document, like +create_element+, call 
-  # `fragment.document.create_element`.
-  fragment = Nokogiri::XML.fragment(string)
-  fragment = Nokogiri::HTML.fragment(string, encoding = nil)
-  
+
   # document namespaces
   doc.collect_namespaces
   doc.remove_namespaces!
@@ -65,6 +53,24 @@ More Resources
   doc.root=node
   
   # A document is a Node, so see working_with_a_node
+```
+
+## Working with Fragments
+[Nokogiri::XML::DocumentFragment](http://nokogiri.org/Nokogiri/XML/DocumentFragment.html)
+[Nokogiri::HTML::DocumentFragment](http://nokogiri.org/Nokogiri/HTML/DocumentFragment.html)
+
+Generally speaking, unless you expect to have a DOCTYPE and a single root node, you don’t have a document, you have a fragment. For HTML, another rule of thumb is that documents have html and body tags, and fragments usually do not.
+
+A fragment is a [Node](http://nokogiri.org/Nokogiri/XML/Node.html), but is not a [Document](http://nokogiri.org/Nokogiri/XML/Document.html). If you need to call methods that are only available on Document, like `create_element`, call `fragment.document.create_element`.
+
+```ruby
+  fragment = Nokogiri::XML.fragment(string)
+  fragment = Nokogiri::HTML.fragment(string, encoding = nil)
+  # Note: Searching a fragment relative to the document root with xpath 
+  # will probably not return what you expect. You should search relative to 
+  # the current context instead. e.g.
+  fragment.xpath('//*').size #=> 0
+  fragment.xpath('.//*').size #=> 229
 ```
 
 ## Working with a [Nokogiri::XML::Node](http://nokogiri.org/Nokogiri/XML/Node.html)
