@@ -16,7 +16,8 @@ More Resources
   * [markup_validity](https://github.com/tenderlove/markup_validity)
   * [XPath Reference](http://www.w3.org/TR/xpath/#path-abbrev)
   * [XPath Reference 2](http://msdn.microsoft.com/en-us/library/ms256122.aspx)
-  * [CSS Selector Reference](http://msdn.microsoft.com/en-us/library/ie/hh772056(v=vs.85\).aspx)
+  * [CSS Selector Reference](http://msdn.microsoft.com/en-us/library/ie/hh772056(v=vs.85).aspx)
+  * [StackOverflow top questions](http://stackoverflow.com/questions/tagged/nokogiri?sort=votes)
 
 ## Creating and working with Documents
 [Nokogiri::HTML::Document](http://nokogiri.org/Nokogiri/HTML/Document.html)
