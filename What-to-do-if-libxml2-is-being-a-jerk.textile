@@ -1,5 +1,18 @@
 First, please read "the installation tutorial":http://nokogiri.org/tutorials/installing_nokogiri.html
 
+
+If you're getting a warning about LibXML versions, like
+
+    WARNING: Nokogiri was built against LibXML version 2.8.0, but has dynamically loaded 2.9.0
+
+then try removing your nokogiri-gems and then:
+
+* If you use bundler:
+    NOKOGIRI_USE_SYSTEM_LIBRARIES=1 bundle install
+* If you use gem install:
+    NOKOGIRI_USE_SYSTEM_LIBRARIES=1 gem install nokogiri
+
+
 Everything below this line on this page is severely out-of-date and should not be expected to help you, at all.
 
 -----
