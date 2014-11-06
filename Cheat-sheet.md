@@ -1,6 +1,6 @@
 A digest of most of the methods documented at [nokogiri.org](http://nokogiri.org/). Reading [the source](https://github.com/sparklemotion/nokogiri) can help, too.
 
-Topics not covered: [RelaxNG validation](http://nokogiri.org/Nokogiri/XML/RelaxNG.html) or [Builder](http://nokogiri.org/Nokogiri/XML/Builder.html)
+Topics not covered: [RelaxNG validation](http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/XML/RelaxNG.html) or [Builder](http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/XML/Builder.html)
 See also: http://cheat.errtheblog.com/s/nokogiri
 
 Strings are always stored as UTF-8 internally. Methods that return text
@@ -20,15 +20,15 @@ More Resources
   * [StackOverflow top questions](http://stackoverflow.com/questions/tagged/nokogiri?sort=votes)
 
 ## Creating and working with Documents
-[Nokogiri::HTML::Document](http://nokogiri.org/Nokogiri/HTML/Document.html)
-[Nokogiri::XML::Document](http://nokogiri.org/Nokogiri/XML/Document.html)
+[Nokogiri::HTML::Document](http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/HTML/Document.html)
+[Nokogiri::XML::Document](http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/XML/Document.html)
 ``` ruby
   doc = Nokogiri(string_or_io) # Nokogiri will try to guess what type of document you are attempting to parse
   doc = Nokogiri::HTML(string_or_io) # [, url, encoding, options, &block]
   doc = Nokogiri::XML(string_or_io) # [, url, encoding, options, &block]
     # set options with block {|config| config.noblanks.noent.noerror.strict }
     # OR with a bitmask {|config| config.options = Nokogiri::XML::ParseOptions::NOBLANKS | Nokogiri::XML::ParseOptions::NOENT}
-    # http://nokogiri.org/Nokogiri/XML/ParseOptions.html
+    # http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/XML/ParseOptions.html
   # doc = Nokogiri.parse(...)
   # doc = Nokogiri::XML.parse(...) #shortcut to Nokogiri::XML::Document.parse
   # doc = Nokogiri::HTML.parse(...) #shortcut to Nokogiri::HTML::Document.parse
@@ -57,12 +57,12 @@ More Resources
 ```
 
 ## Working with Fragments
-[Nokogiri::XML::DocumentFragment](http://nokogiri.org/Nokogiri/XML/DocumentFragment.html)
-[Nokogiri::HTML::DocumentFragment](http://nokogiri.org/Nokogiri/HTML/DocumentFragment.html)
+[Nokogiri::XML::DocumentFragment](http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/XML/DocumentFragment.html)
+[Nokogiri::HTML::DocumentFragment](http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/HTML/DocumentFragment.html)
 
 Generally speaking, unless you expect to have a DOCTYPE and a single root node, you don’t have a document, you have a fragment. For HTML, another rule of thumb is that documents have html and body tags, and fragments usually do not.
 
-A fragment is a [Node](http://nokogiri.org/Nokogiri/XML/Node.html), but is not a [Document](http://nokogiri.org/Nokogiri/XML/Document.html). If you need to call methods that are only available on Document, like `create_element`, call `fragment.document.create_element`.
+A fragment is a [Node](http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/XML/Node.html), but is not a [Document](http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/XML/Document.html). If you need to call methods that are only available on Document, like `create_element`, call `fragment.document.create_element`.
 
 ```ruby
   fragment = Nokogiri::XML.fragment(string)
@@ -74,7 +74,7 @@ A fragment is a [Node](http://nokogiri.org/Nokogiri/XML/Node.html), but is not a
   fragment.xpath('.//*').size #=> 229
 ```
 
-## Working with a [Nokogiri::XML::Node](http://nokogiri.org/Nokogiri/XML/Node.html)
+## Working with a [Nokogiri::XML::Node](http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/XML/Node.html)
 ``` ruby
   node = Nokogiri::XML::Node.new('name', document) # initialize a new node
   node = document.create_element('name') # shortcut
@@ -332,7 +332,7 @@ A fragment is a [Node](http://nokogiri.org/Nokogiri/XML/Node.html), but is not a
 
 ```
 
-## Working with a [Nokogiri::XML::NodeSet](http://nokogiri.org/Nokogiri/XML/NodeSet.html)
+## Working with a [Nokogiri::XML::NodeSet](http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/XML/NodeSet.html)
 ``` ruby
   nodes = Nokogiri::XML::NodeSet.new(document, list=[])
   
@@ -416,7 +416,7 @@ A fragment is a [Node](http://nokogiri.org/Nokogiri/XML/Node.html), but is not a
 ```
 
 
-## [Reader](http://nokogiri.org/Nokogiri/XML/Reader.html) parsers
+## [Reader](http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/XML/Reader.html) parsers
 Reader parsers can be used to parse very large XML documents quickly without the need to load the entire document into memory or write a SAX document parser. The reader makes each node in the XML document available exactly once, only moving forward, like a cursor.
 ``` ruby
   reader = Nokogiri::XML::Reader(string_or_io)
@@ -513,30 +513,30 @@ Reader parsers can be used to parse very large XML documents quickly without the
   end
   
   
-  # http://nokogiri.org/Nokogiri/XML/Schema.html
-  # http://nokogiri.org/Nokogiri/XML/AttributeDecl.html
-  # http://nokogiri.org/Nokogiri/XML/DTD.html
-  # http://nokogiri.org/Nokogiri/XML/ElementDecl.html
-  # http://nokogiri.org/Nokogiri/XML/ElementContent.html
-  # http://nokogiri.org/Nokogiri/XML/EntityDecl.html
-  # http://nokogiri.org/Nokogiri/XML/EntityReference.html
+  # http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/XML/Schema.html
+  # http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/XML/AttributeDecl.html
+  # http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/XML/DTD.html
+  # http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/XML/ElementDecl.html
+  # http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/XML/ElementContent.html
+  # http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/XML/EntityDecl.html
+  # http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/XML/EntityReference.html
   
   doc.validate # validate it against its DTD, if it has one
 ```
 
 ## CSS Parsing
-[Nokogiri::CSS](http://nokogiri.org/Nokogiri/CSS.html)
-[Nokogiri::CSS::Node](http://nokogiri.org/Nokogiri/CSS/Node.html)
-[Nokogiri::CSS::Parser](http://nokogiri.org/Nokogiri/CSS/Parser.html)
-[Nokogiri::CSS::SyntaxError](http://nokogiri.org/Nokogiri/CSS/SyntaxError.html)
-[Nokogiri::CSS::Tokenizer](http://nokogiri.org/Nokogiri/CSS/Tokenizer.html)
-[Nokogiri::CSS::Tokenizer::ScanError](http://nokogiri.org/Nokogiri/CSS/Tokenizer/ScanError.html)
+[Nokogiri::CSS](http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/CSS.html)
+[Nokogiri::CSS::Node](http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/CSS/Node.html)
+[Nokogiri::CSS::Parser](http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/CSS/Parser.html)
+[Nokogiri::CSS::SyntaxError](http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/CSS/SyntaxError.html)
+[Nokogiri::CSS::Tokenizer](http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/CSS/Tokenizer.html)
+[Nokogiri::CSS::Tokenizer::ScanError](http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/CSS/Tokenizer/ScanError.html)
 ``` ruby
-  # http://nokogiri.org/Nokogiri/CSS.html
+  # http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/CSS.html
   Nokogiri::CSS.parse('selector') # => returns an AST
   Nokogiri::CSS.xpath_for('selector', options={})
   
-  # http://nokogiri.org/Nokogiri/CSS/Node.html
+  # http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/CSS/Node.html
     # attr: type, value
     #methods
     # accept(visitor)
@@ -546,13 +546,13 @@ Reader parsers can be used to parse very large XML documents quickly without the
     # to_a
     # to_type
     # to_xpath
-  # http://nokogiri.org/Nokogiri/CSS/Parser.html # a Racc generated Parser
+  # http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/CSS/Parser.html # a Racc generated Parser
 ```
 
 
 ## XSLT Transformation
-[Nokogiri::XSLT](http://nokogiri.org/Nokogiri/XSLT.html)
-[Nokogiri::XSLT::Stylesheet](http://nokogiri.org/Nokogiri/XSLT/Stylesheet.html)
+[Nokogiri::XSLT](http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/XSLT.html)
+[Nokogiri::XSLT::Stylesheet](http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/XSLT/Stylesheet.html)
 ``` ruby
   doc   = Nokogiri::XML(File.read('some_file.xml'))
   xslt  = Nokogiri::XSLT(File.read('some_transformer.xslt'))
@@ -561,7 +561,7 @@ Reader parsers can be used to parse very large XML documents quickly without the
   #   xslt.apply_to(doc, params=[]) # equivalent to xslt.serialize(xslt.transform(doc, params))
 ```
 
-## [SAX](http://nokogiri.org/Nokogiri/XML/SAX.html) Parsing
+## [SAX](http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/XML/SAX.html) Parsing
 Event-driving XML parsing appropriate for reading very large XML files without reading the entire document into memory. [The best documentation is in this file.](https://github.com/sparklemotion/nokogiri/blob/master/lib/nokogiri/xml/sax/document.rb)
 ``` ruby
 # Document template
@@ -608,15 +608,15 @@ parser.parse_memory(string)
 parser = Nokogiri::HTML::SAX::Parser.new(MyDoc.new)
 ```
 
-(If you're a weirdo,) You can stream the XML manually using [Nokogiri::SAX::PushParser](http://nokogiri.org/Nokogiri/XML/SAX/PushParser.html)
+(If you're a weirdo,) You can stream the XML manually using [Nokogiri::SAX::PushParser](http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/XML/SAX/PushParser.html)
 The best documentation is [this file](https://github.com/sparklemotion/nokogiri/blob/master/lib/nokogiri/xml/sax/push_parser.rb).
 
-## [Slop](http://nokogiri.org/Nokogiri/Decorators/Slop.html) decorator (Don’t use this)
+## [Slop](http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/Decorators/Slop.html) decorator (Don’t use this)
 The ::Slop decorator implements method_missing such that methods may be used instead of CSS or XPath. 
 See the bottom of [this page](http://nokogiri.org/tutorials/searching_a_xml_html_document.html)
-[Nokogiri.Slop](http://nokogiri.org/Nokogiri.html#method-c-Slop)
-[Nokogiri::XML::Document#slop!](http://nokogiri.org/Nokogiri/XML/Document.html#method-i-slop-21)
-[Nokogiri::Decorators::Slop](http://nokogiri.org/Nokogiri/Decorators/Slop.html)
+[Nokogiri.Slop](http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri.html#method-c-Slop)
+[Nokogiri::XML::Document#slop!](http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/XML/Document.html#method-i-slop-21)
+[Nokogiri::Decorators::Slop](http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/Decorators/Slop.html)
 
 ``` ruby
 doc = Nokogiri::Slop(string_or_io)
