@@ -30,7 +30,7 @@ Nokogiri: `.children`
 
 > Get the first ancestor element that matches the selector, beginning at the current element and progressing up through the DOM tree.
 
-Loop over parents? To document.
+`.ancestors("selector").first` will return closest element or `nil`.
 
 ### .contents()
 
