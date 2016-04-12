@@ -27,8 +27,7 @@ If you're having install issues on OSX with libxml2,
 ** Using homebrew
   @brew install libxml2 libxslt@
   @brew link libxml2 libxslt@
-
-Alternatively in El Capitan,
+  Alternatively in El Capitan,
   @brew install libxml2 libxslt libiconv@
 * Specify the libxml2 and libxslt dirs for the installer. 
 ** If you're using fink, 
@@ -37,7 +36,7 @@ Alternatively in El Capitan,
   @gem install nokogiri -- --with-xml2-include=/opt/local/include/libxml2 --with-xml2-lib=/opt/local/lib --with-xslt-dir=/opt/local@
 ** If you're using homebrew,
   @gem install nokogiri@
-Alternatively in El Capitan,
+  Alternatively in El Capitan,
   @sudo gem install nokogiri -- --use-system-libraries --with-xml2-include=/usr/include/libxml2 --with-xml2-lib=/usr/lib@
 ** Using source,
    For help installing nokogiri with libxml & libxslt built from source see here: [[use-libxml-from-source]]
