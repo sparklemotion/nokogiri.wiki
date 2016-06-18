@@ -2,8 +2,7 @@ It looks like Lion (10.7) includes the latest libiconv.  However, if nokogiri gi
 
 Rather than compiling from source, just use Homebrew and tap the dupes repo.
 ```bash
-brew tap homebrew/dupes
-brew install libiconv
+brew install homebrew/dupes/libiconv
 gem install nokogiri -- --with-iconv-dir=/usr/local/Cellar/libiconv/1.14/
 ```
 
