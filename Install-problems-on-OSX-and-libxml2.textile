@@ -1,1 +1,1 @@
-Please visit and contribute to [http://www.nokogiri.org/tutorials/installing_nokogiri.html](http://www.nokogiri.org/tutorials/installing_nokogiri.html)
+Please visit and contribute to "http://www.nokogiri.org/tutorials/installing_nokogiri.html":http://www.nokogiri.org/tutorials/installing_nokogiri.html
