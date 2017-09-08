@@ -10,7 +10,6 @@ Installation is very easy.  Just use the following command:
 
 <pre>gem install nokogiri</pre>
 
-Learn how to [[Generate]] HTML.
 
 h2. Quick start to parsing HTML
 
