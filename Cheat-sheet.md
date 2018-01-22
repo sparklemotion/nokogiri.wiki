@@ -12,7 +12,7 @@ More Resources
   * [sax-machine](https://github.com/pauldix/sax-machine)
   * [feedzirra](https://github.com/pauldix/feedzirra)
   * [elementor](https://github.com/nakajima/elementor)
-  * [mechanize](http://mechanize.rubyforge.org/)
+  * [mechanize](https://github.com/sparklemotion/mechanize)
   * [markup_validity](https://github.com/tenderlove/markup_validity)
   * [XPath Reference](http://www.w3.org/TR/xpath/#path-abbrev)
   * [XPath Reference 2](http://msdn.microsoft.com/en-us/library/ms256122.aspx)
