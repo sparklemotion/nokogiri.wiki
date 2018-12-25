@@ -139,7 +139,7 @@ A fragment is a [Node](http://www.rubydoc.info/github/sparklemotion/nokogiri/Nok
   # Traversing / Modifying
   # +node_or_tags+ can be a Node, a DocumentFragment, a NodeSet, or a string containing markup.
   ## Self
-  node.traverse {|node| } # yields all children and self to a block, _recursively_.
+  node.traverse { |node| } # yields all children and self to a block, _recursively_.
   node.remove # alias of node.unlink # Unlink this node from its current context.
   node.replace(node_or_tags)
     # Replace this Node with +node_or_tags+.
@@ -267,7 +267,7 @@ A fragment is a [Node](http://www.rubydoc.info/github/sparklemotion/nokogiri/Nok
   node.clone # alias node.dup # Copy this node. An optional depth may be passed in, but it defaults to a deep copy. 0 is a shallow copy, 1 is a deep copy.
 
   # Visitor pattern
-  node.accept(visitor)# calls visitor.visit(self)
+  node.accept(visitor) # calls visitor.visit(self)
   
   # Write it out (sorted from most flexible/hardest to use to least flexible/easiest to use)
   node.write_to(io, *options)
@@ -347,7 +347,7 @@ A fragment is a [Node](http://www.rubydoc.info/github/sparklemotion/nokogiri/Nok
   nodes.delete(node) # Delete node from the Nodeset, if it is a member. Returns the deleted node if found, otherwise returns nil.
 
   # List operations (includes Enumerable)
-  nodes.each {|node| }
+  nodes.each { |node| }
   nodes.first
   nodes.last
   nodes.reverse # Returns a new NodeSet containing all the nodes in the NodeSet in reverse order
