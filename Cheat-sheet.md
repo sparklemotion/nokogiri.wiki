@@ -11,8 +11,10 @@ document.
 More Resources
   * [Official Tutorials](https://nokogiri.org/tutorials/parsing_an_html_xml_document.html)
   * [XPath Reference](https://www.w3.org/TR/2010/REC-xpath20-20101214/#abbrev)
-  * [XPath Reference 2](https://msdn.microsoft.com/en-us/library/ms256122.aspx)
-  * [CSS Selector Reference](https://msdn.microsoft.com/en-us/library/ie/hh772056(v=vs.85).aspx)
+  * [XPath Reference 2](https://www.w3schools.com/xml/xpath_syntax.asp)
+  * [XPath Reference 3](https://msdn.microsoft.com/en-us/library/ms256122.aspx)
+  * [CSS Selector Reference](https://www.w3.org/TR/selectors-3/#selectors)
+  * [CSS Selector Reference 2](https://www.w3schools.com/cssref/css_selectors.asp)
   * [Mechanize](https://github.com/sparklemotion/mechanize)
   * [Loofah](https://github.com/flavorjones/loofah)
   * [Nokogumbo](https://github.com/rubys/nokogumbo/#readme)
