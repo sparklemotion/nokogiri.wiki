@@ -9,14 +9,16 @@ to_xml, to_html and inner_html) will return a string encoded like the source
 document.
 
 More Resources
-  * [Mechanize](https://github.com/sparklemotion/mechanize)
-  * [Loofah](https://github.com/flavorjones/loofah)
-  * [Nokogumbo](https://github.com/rubys/nokogumbo/#readme)
+  * [Official Tutorials](https://nokogiri.org/tutorials/parsing_an_html_xml_document.html)
   * [XPath Reference](https://www.w3.org/TR/2010/REC-xpath20-20101214/#abbrev)
   * [XPath Reference 2](https://msdn.microsoft.com/en-us/library/ms256122.aspx)
   * [CSS Selector Reference](https://msdn.microsoft.com/en-us/library/ie/hh772056(v=vs.85).aspx)
-  * [StackOverflow top questions](https://stackoverflow.com/questions/tagged/nokogiri?sort=votes)
+  * [Mechanize](https://github.com/sparklemotion/mechanize)
+  * [Loofah](https://github.com/flavorjones/loofah)
+  * [Nokogumbo](https://github.com/rubys/nokogumbo/#readme)
   * [HTML/XML parsing tools](https://awesome-ruby.com/#-html-xml-parsing)
+  * [StackOverflow top questions](https://stackoverflow.com/questions/tagged/nokogiri?sort=votes)
+
 
 ## Creating and working with Documents
 [Nokogiri::HTML::Document](https://nokogiri.org/rdoc/Nokogiri/HTML/Document.html)
