@@ -1,4 +1,4 @@
-A digest of most of the methods documented at [nokogiri.org](http://nokogiri.org/). Reading [the source](https://github.com/sparklemotion/nokogiri) can help, too.
+This is a digest of most of the methods documented at [nokogiri.org](http://nokogiri.org/). Reading [the source](https://github.com/sparklemotion/nokogiri) can help, too.
 
 Topics not covered: [RelaxNG validation](http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/XML/RelaxNG.html) or [Builder](http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/XML/Builder.html)
 See also: http://cheat.errtheblog.com/s/nokogiri
@@ -9,15 +9,14 @@ to_xml, to_html and inner_html) will return a string encoded like the source
 document.
 
 More Resources
-  * [sax-machine](https://github.com/pauldix/sax-machine)
-  * [feedzirra](https://github.com/pauldix/feedzirra)
-  * [elementor](https://github.com/nakajima/elementor)
-  * [mechanize](https://github.com/sparklemotion/mechanize)
-  * [markup_validity](https://github.com/tenderlove/markup_validity)
-  * [XPath Reference](http://www.w3.org/TR/xpath/#path-abbrev)
+  * [Mechanize](https://github.com/sparklemotion/mechanize)
+  * [Loofah](https://github.com/flavorjones/loofah)
+  * [Nokogumbo](https://github.com/rubys/nokogumbo/#readme)
+  * [XPath Reference](https://www.w3.org/TR/2010/REC-xpath20-20101214/#abbrev)
   * [XPath Reference 2](http://msdn.microsoft.com/en-us/library/ms256122.aspx)
   * [CSS Selector Reference](http://msdn.microsoft.com/en-us/library/ie/hh772056(v=vs.85).aspx)
   * [StackOverflow top questions](http://stackoverflow.com/questions/tagged/nokogiri?sort=votes)
+  * [HTML/XML parsing tools](https://awesome-ruby.com/#-html-xml-parsing)
 
 ## Creating and working with Documents
 [Nokogiri::HTML::Document](http://www.rubydoc.info/github/sparklemotion/nokogiri/Nokogiri/HTML/Document.html)
