@@ -481,9 +481,9 @@ Reader parsers can be used to parse very large XML documents quickly without the
 ```
 
 ## XSD Validation
-[XSD](https://nokogiri.org/XSD.html)
-[XSD::XMLParser](https://nokogiri.org/XSD/XMLParser.html)
-[XSD::XMLParser::Nokogiri](https://nokogiri.org/XSD/XMLParser/Nokogiri.html)
+[XSD](https://nokogiri.org/rdoc/XSD.html)
+[XSD::XMLParser](https://nokogiri.org/rdoc/XSD/XMLParser.html)
+[XSD::XMLParser::Nokogiri](https://nokogiri.org/rdoc/XSD/XMLParser/Nokogiri.html)
 ``` ruby
   xsd = Nokogiri::XML::Schema(string_or_io_to_schema_file)
   doc = Nokogiri::XML(File.read(PO_XML_FILE))
@@ -613,8 +613,8 @@ The best documentation is [this file](https://github.com/sparklemotion/nokogiri/
 ## [Slop](https://nokogiri.org/rdoc/Nokogiri/Decorators/Slop.html) decorator (Don’t use this)
 The ::Slop decorator implements method_missing such that methods may be used instead of CSS or XPath. 
 See the bottom of [this page](https://nokogiri.org/tutorials/searching_a_xml_html_document.html)
-[Nokogiri.Slop](https://nokogiri.org/rdoc/Nokogiri.html#method-c-Slop)
-[Nokogiri::XML::Document#slop!](https://nokogiri.org/rdoc/Nokogiri/XML/Document.html#method-i-slop-21)
+[Nokogiri.Slop](https://nokogiri.org/rdoc/Nokogiri.html#Slop-class_method)
+[Nokogiri::XML::Document#slop!](https://nokogiri.org/rdoc/Nokogiri/XML/Document.html#slop!-instance_method)
 [Nokogiri::Decorators::Slop](https://nokogiri.org/rdoc/Nokogiri/Decorators/Slop.html)
 
 ``` ruby
