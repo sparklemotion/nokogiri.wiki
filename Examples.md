@@ -5,8 +5,6 @@
 *Solution*: Using a recursive method to parse all elements regardless of being a sibling or a child of another sibling.
 
 ``` ruby
-# https://github.com/sparklemotion/nokogiri/wiki/Examples
-
 require 'rubygems'
 require 'nokogiri'
 
