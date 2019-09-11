@@ -5,41 +5,44 @@
 *Solution*: Using a recursive method to parse all elements regardless of being a sibling or a child of another sibling.
 
 ``` ruby
+# https://github.com/sparklemotion/nokogiri/wiki/Examples
+
 require 'rubygems'
 require 'nokogiri'
 
-parent = Nokogiri::HTML.parse(<YOUR HTML GOES HERE>).css('body').first
-
-# start_here is given: A Nokogiri::XML::Element of the <div> with the id 'foo' and the class 'block'
-@start_here = parent.at('div.block#foo')
-
-# Search for previous element of kind "_style" starting from _start_element
-def search_for_ previous_element(_start_element, _style)
-  unless _start_element.nil?
-    # have we already found what we're looking for?
-    if _start_element.name == _style
-      return _start_element
-    end
-    # _start_element is a div.block and not the _start_element itself
-    if _start_element[:class] == "block" && _start_element[:id] != @start_here[:id]
-      # begin recursion with last child inside div.block
-      from_child = search_for_ previous_element(_start_element.children.last, _style)
-      if(from_child)
-        return from_child
-      end
-    end
-    # begin recursion with previous element
-    from_child = search_for_ previous_element(_start_element.previous, _style) 
-    return from_child ? from_child : false
-  else
-    return false
+def search_for_previous_element(node, name)
+  result = node
+  
+  while result = result.previous_sibling
+    return result if result.element? && result.name == name
   end
+  
+  nil
 end
 
+parent = Nokogiri::HTML.fragment(DATA.read)
+start_here = parent.at('div.block#foo')
 # A Nokogiri::XML::Element of the nearest, previous h1.
-previous_element_h1 = search_for_previous_element(@start_here,"h1")
+previous_element_h1 = search_for_previous_element(start_here, 'h1')
 
-puts previous_element_h1
+puts previous_element_h1 #=> <h1>this is what I want</h1>
+
+__END__
+<lorem>
+  <h1>wrong one!</h1>
+  <ipsum>
+    <h1>wrong one!</h1>
+    <dolor></dolor>
+    <h1>this is what I want</h1>
+    <sit></sit>
+    <div class="block" id="foo">
+      this is where I start
+    </div>
+    <amet></amet>
+    <h1>wrong one!</h1>
+  </ipsum>
+  <h1>wrong one!</h1>
+</lorem>
 ```
 
 ## Automatic HTML Document Hierarchy
