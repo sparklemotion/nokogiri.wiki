@@ -362,7 +362,7 @@ A fragment is a [Node](https://nokogiri.org/rdoc/Nokogiri/XML/Node.html), but is
   nodes.pop # Removes the last element from set and returns it, or nil if the set is empty
   nodes.push(node) # alias nodes << node # Append node to the NodeSet.
   nodes.shift # Returns the first element of the NodeSet and removes it. Returns nil if the set is empty.
-  nodes.filter(expr) # Filter this list for nodes that match expr. WHAT DOES THIS RETURN? NodeSet? Array?
+  nodes.filter(expr) # Filter this list for nodes that match an XPATH or CSS query
     # find_all { |node| node.matches?(expr) }
   
   nodes.children # Returns a new NodeSet containing all the children of all the nodes in the NodeSet
@@ -390,7 +390,7 @@ A fragment is a [Node](https://nokogiri.org/rdoc/Nokogiri/XML/Node.html), but is
   nodes.at_xpath(*paths)
   nodes.css(*rules)
   nodes.at_css(*rules)
-  nodes > selector # Search this NodeSet's nodes' immediate children using CSS selector selector
+  nodes > selector # Search this NodeSet's nodes' immediate children using CSS selector
   
   # Writing out
   nodes.to_a # alias nodes.to_ary # Return this list as an Array
@@ -565,7 +565,7 @@ Reader parsers can be used to parse very large XML documents quickly without the
 ```
 
 ## [SAX](https://nokogiri.org/rdoc/Nokogiri/XML/SAX.html) Parsing
-Event-driving XML parsing appropriate for reading very large XML files without reading the entire document into memory. [The best documentation is in this file.](https://github.com/sparklemotion/nokogiri/blob/master/lib/nokogiri/xml/sax/document.rb)
+Event-driving XML parsing appropriate for reading very large XML files without reading the entire document into memory. [The best documentation is in this file.](https://github.com/sparklemotion/nokogiri/blob/main/lib/nokogiri/xml/sax/document.rb)
 ``` ruby
 # Document template
 # Define any or all of these methods to get their notifications:
@@ -612,7 +612,7 @@ parser = Nokogiri::HTML::SAX::Parser.new(MyDoc.new)
 ```
 
 (If you're a weirdo,) You can stream the XML manually using [Nokogiri::SAX::PushParser](https://nokogiri.org/rdoc/Nokogiri/XML/SAX/PushParser.html)
-The best documentation is [this file](https://github.com/sparklemotion/nokogiri/blob/master/lib/nokogiri/xml/sax/push_parser.rb).
+The best documentation is [this file](https://github.com/sparklemotion/nokogiri/blob/main/lib/nokogiri/xml/sax/push_parser.rb).
 
 ## [Slop](https://nokogiri.org/rdoc/Nokogiri/Decorators/Slop.html) decorator (Don’t use this)
 The ::Slop decorator implements method_missing such that methods may be used instead of CSS or XPath. 
