@@ -1,6 +1,0 @@
-
-In order to run the nokogiri test suite on JRuby, one must pass the -S option to jruby, like so:
-
-```
-jruby -S rake test
-```
