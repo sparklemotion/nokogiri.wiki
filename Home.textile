@@ -73,6 +73,6 @@ doc.search('a').first['href']</code>
 
 h2. Further Information
 
-* "Nokogiri Class & Method Documentation":http://nokogiri.rubyforge.org/nokogiri/Nokogiri.html
+* "Nokogiri Class & Method Documentation":https://nokogiri.org/rdoc/index.html
 
 *  New, incomplete guide (please contribute): **[[“Nokogiri for jQuery Users” series|From jQuery]]**
