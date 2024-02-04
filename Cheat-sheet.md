@@ -1,7 +1,6 @@
 This is a digest of most of the methods documented at [nokogiri.org](https://nokogiri.org/). Reading [the source](https://github.com/sparklemotion/nokogiri) can help, too.
  
-Topics not covered: [RelaxNG validation](https://nokogiri.org/rdoc/Nokogiri/XML/RelaxNG.html) or [Builder](https://nokogiri.org/rdoc/Nokogiri/XML/Builder.html)
-See also: http://cheat.errtheblog.com/s/nokogiri
+Topics not covered: [RelaxNG validation](https://nokogiri.org/rdoc/Nokogiri/XML/RelaxNG.html) and [Builder](https://nokogiri.org/rdoc/Nokogiri/XML/Builder.html).
  
 Strings are always stored as UTF-8 internally. Methods that return text
 values will always return UTF-8 encoded strings. Methods that return XML (like
