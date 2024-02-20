@@ -20,7 +20,7 @@ Parsing HTML is easy, and you can take advantage of CSS selectors or XPath queri
 require 'nokogiri'
 
 # Perform a google search
-doc = Nokogiri::HTML(open('http://google.com/search?q=tenderlove'))
+doc = Nokogiri::HTML(URI.open('http://google.com/search?q=tenderlove'))
 
 # Print out each link using a CSS selector
 doc.css('h3.r > a.l').each do |link|
